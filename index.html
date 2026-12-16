@@ -41,7 +41,7 @@
         <a href="apps/snapview.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/snapview.png"
+                src="./assets/icons/snapview.jpg"
                 alt="SnapView"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -63,7 +63,7 @@
         <a href="apps/speed-reader.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/speed-reader.png"
+                src="./assets/icons/speed-reader.jpg"
                 alt="Speed Reader"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -84,7 +84,7 @@
         <a href="apps/waylog.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/waylog.png"
+                src="./assets/icons/waylog.jpg"
                 alt="WayLog"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -106,7 +106,7 @@
                   <a href="apps/camgps.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/camgps.webp"
+                src="./assets/icons/camgps.jpg"
                 alt="CamGPS"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -129,7 +129,7 @@
  <a href="apps/minesweeper.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/minesweeper.png"
+                src="./assets/icons/minesweeper.jpg"
                 alt="MineSweeper"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -157,7 +157,7 @@
         <a href="apps/snapshare.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/snapshare.png"
+                src="./assets/icons/snapshare.jpg"
                 alt="SnapShare"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -179,7 +179,7 @@
           <a href="apps/dbstudio.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/dbstudio.png"
+                src="./assets/icons/dbstudio.jpg"
                 alt="DB Studio"
                 class="app-icon"
                 style="object-fit: cover;"
@@ -249,5 +249,36 @@
       <!-- <span>Built with  HTML &amp; CSS</span> -->
     </footer>
   </div>
+  <script>
+    (function () {
+      var key = 'indexScrollY';
+      var saveScroll = function () {
+        try {
+          sessionStorage.setItem(key, String(window.scrollY));
+        } catch (e) {}
+      };
+
+      document.querySelectorAll('.app-card').forEach(function (card) {
+        card.addEventListener('click', saveScroll);
+      });
+      window.addEventListener('pagehide', saveScroll);
+
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.location.hash && window.location.hash !== '#top') return;
+        try {
+          var saved = sessionStorage.getItem(key);
+          if (saved !== null) {
+            sessionStorage.removeItem(key);
+            var y = parseInt(saved, 10);
+            if (!isNaN(y) && y > 0) {
+              requestAnimationFrame(function () {
+                window.scrollTo({ top: y, behavior: 'instant' });
+              });
+            }
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
