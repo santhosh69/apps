@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WayLog User Manual</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333333;
+            --heading-color: #1a1a1a;
+            --accent-color: #007bff;
+            --card-bg: #ffffff;
+            --border-color: #dddddd;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #121212;
+                --text-color: #e0e0e0;
+                --heading-color: #ffffff;
+                --accent-color: #4da3ff;
+                --card-bg: #1e1e1e;
+                --border-color: #333333;
+            }
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3 {
+            color: var(--heading-color);
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            font-size: 2em;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 1.2em;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: block;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: #ccc; /* Placeholder background */
+        }
+
+        img.app-icon {
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .placeholder-text {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background-color: rgba(0, 123, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Image Placeholder -->
+    <img src="images/store_icon_512.png" alt="WayLog icon" class="app-icon" style="aspect-ratio: 1/1; width: 100px; margin-left: auto; margin-right: auto; background-color: transparent; border: none; box-shadow: none;" />
+
+    <p><em><b>WayLog</b> - Venture off the grid with confidence. From casual strolls to deep wilderness treks, <b>WayLog</b> maps your path even offline—ensuring you always find your way back.</em></p>
+
+<!--    <p><em>Please be assured that neither the app nor its developer collects, stores, or transmits your location data. Your data remains on your device. It is only shared when you explicitly choose to do so. </em></p>-->
+
+    <p><em><b>WayLog</b></em> depends on the GPS and Compass which is built-in to your mobile. The accuracy of the route depends upon the GPS reception. Data is only used to show the map and for reverse-geocoding (Showing the place names).</p>
+    <p><em><u><b>Important:</b> Some Android manufacturers (like Samsung, Xiaomi, or Huawei) have very aggressive battery savers that might pause the app when the screen is off. For bullet-proof tracking with the screen off, make sure you Disable Battery Optimization for WayLog.</u></em></p>
+    <p>In WayLog, from the left hamburger menu select Settings -> Disable Battery Optimization</p>
+
+    <!-- Image Placeholder -->
+    <img src="images/home_screen_placeholder.jpg" alt="Home Screen Screenshot" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+
+
+    <h2>Permissions Setup</h2>
+    <p>At the time of first startup, make sure you have provided the essential permission of <span class="highlight">'Precise Location'</span>, <span class="highlight">'while using the app'</span> and the next <span class="highlight">'Location Permission'</span> <span class="highlight">'All the time'</span>.</p>
+       <!-- Image Placeholder -->
+    <img src="images/Permissions.jpg" alt="Permissions Screenshot" style="aspect-ratio: 9/10; width: 300px; margin-left: auto; margin-right: auto;" />
+    <p>Some mobiles also ask for <span class="highlight">'Sending you notification'</span> permission. Allow that also.</p>
+    <p>If you have forgotten/denied to give all these permissions, <em><b>WayLog</b></em> won't be able to record your journey reliably. In that case simply clear the data of <em><b>WayLog</b></em> and start all over again. (no need to uninstall).</p>
+
+    <h2>Fully Exiting <em><b>WayLog</b></em></h2>
+    <p><em><b>WayLog</b></em> is designed to always run in the background. So simply pressing back, home or swiping away won't close it.</p>
+    <p>To close <em><b>WayLog</b></em>, press the <span class="highlight">Power button</span> on the top-right of the landing page. You can look at the notification to see whether <em><b>WayLog</b></em> is running or not.</p>
+    <img src="images/close_button.jpg" alt="Close Button Screenshot" style="aspect-ratio: 9/2.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Close Button. The red circle is the recording indicator</div>
+
+    <h2>Using WayLog</h2>
+    <p>Your current location is shown as a <span class="highlight">blue dot</span> on the screen. It will move on the map as the phone moves. The blue halo around it is the GPS accuracy. The wider the halo, the more weaker the signal.</p>
+    <p>You can pinch to zoom-in / zoom-out the map. Pan around to see the area nearby. After these operations, the app will go into map mode. To center the map again touch the <span class="highlight">Center button</span> on the bottom right of the main page.</p>
+
+    <!-- Image Placeholder -->
+    <img src="images/darkmode.jpg" alt="Saved Routes Screenshot" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Dark Mode</div>
+
+    <h2>Recording Routes</h2>
+    <p>From the Hamburger menu in the left, click on the <span class="highlight">Green 'Start Journey' button</span>. The app will start recording the GPS coordinates. A <span class="highlight">red dot</span> on the top right indicate that the app is recording. The recorded path will be shown in <span class="highlight">red</span> on the map. The notification shows the status. You can now swipe back, press home, switch to some other app or lock the mobile. The recording continues in the background.</p>
+        <!-- Image Placeholder -->
+    <img src="images/start_journey.jpg" alt="Start Journey" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Start Journey</div>
+    
+    <p>When you reach the destination, open the app again and press the <span class="highlight">red 'End Journey' button</span>. The Route will be saved and the recording will be stopped.</p>
+    
+    <img src="images/end_journey.jpg" alt="End Journey Screenshot" style="aspect-ratio: 9/8; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">End Journey</div>
+
+    <h2>Pausing the recording</h2> 
+
+    <p>Sometimes you may want to pause the recording without stopping the journey.
+        For eg. You went into a restaurant to have breakfast and you don't want your movement there to be recorded.
+        In that case click the <span class="highlight">'Pause' Switch</span>.
+        To resume recording, click the <span class="highlight">'Resume' Switch</span>.</p>
+
+    
+
+    <h2>Managing Saved Routes</h2>
+    <p>In the hamburger menu, there is an option - <span class="highlight">'View Saved Routes...'</span> From here, long press the route just saved and you can rename the file to something memorable, share, or even delete the routes you don't need. The route log is a .csv file, which can be sent via WhatsApp. Your friend can share that file to <em><b>WayLog</b></em> to add it to their route list.</p>
+
+
+
+    <h2>Retracing a Route</h2>
+    <p>From the Hamburger menu, select <span class="highlight">'Open Route...'</span> Select the route you want to retrace. The route will be shown on the map. Your current position is always shown by the blue dot. Simply travel along the line to reach your destination.</p>
+    <p>From the top right of the hamburger menu, you can open the Settings. There, you can find switches to turn on/off the sidebar instruments.</p>
+
+    <img src="images/settings_button.jpg" alt="Settings button Screenshot" style="aspect-ratio: 9/3.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Settings Button</div>
+    <h2>Sending Location as SMS</h2>
+    <p>You can share your current location to your loved one, even without a data connection.
+        (of course, you should have an SMS plan).</p>
+    <p>There is a place in settings where you can enter the phone number of your most loved one.
+        It is used in situations where you want to send your current location in just 2 clicks.
+        The option to send SMS is at the bottom left.</p>
+
+    <!-- Image Placeholder -->
+    <img src="images/sms_button.jpg" alt="SMS Button Screenshot" style="aspect-ratio: 9/2.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">SMS Button</div>
+
+    <h2>Routing</h2>
+    <p>You can use the app's routing feature to find a route to any destination. Click the <b>Route Search</b> icon in the sidebar to search for a place. Once the route is displayed, click the <b>Start Journey</b> button.</p>
+    <img src="images/plan_route.jpg" alt="Plan Route Screenshot" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Plan Route</div>
+    <p>The displayed route remains unchanged even if you wander away from it. The app will not repeatedly recalculate the route or try to steer you back. Instead, you can use the original route as a reference to find your own way back.</p>
+
+    <p>You can also save the route for offline use, allowing you to access it later without an internet connection.</p>
+
+    <h2>WayLog on the lock screen</h2>
+    <p>To view the route while your device is locked, enable <b>Map on Lock Screen</b> in Settings. Once enabled, WayLog will remain visible on the lock screen.</p>
+
+    <h2>Measuring distance</h2>
+    <p>In the View/Manage Routes... page,
+        You can measure the straight distance between 2 points in the map
+        and also the distance between 2 points in a route.</p>
+
+    <!-- Image Placeholder -->
+    <img src="images/route_distance.jpg" alt="Route Distance Measure" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Route Distance Measurement</div>
+
+    <p>Long press the starting point.
+        (Zoom-in the map for better precision).
+        The starting anchor will appear. Then move the map for placing the end point.
+    </p>
+    <h2>Altitude/Speed profile graph</h2>
+    <p>The Altitude and speed of a journey can be visually examined through this graph shown along the bottom.
+    Green line is the altitude and orange is the speed.
+
+        <!-- Image Placeholder -->
+        <img src="images/speed_altitude_graph.jpg" alt="Graph" style="aspect-ratio: 2/1.1; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Altitude/Speed Graph</div>
+
+    While in the View Route... page, click on the graph to see the exact location in map.
+    If the graph is not visible, go to settings to enable it.
+        The graph will be hidden in the distance measuring and editing modes.</p>
+
+    <h2>Editing a Route</h2>
+    <p>You can make changes to a route before giving off to somebody, or to keep for yourself.
+        To enter editing mode, press the edit button in the view map screen.</p>
+    <!-- Image Placeholder -->
+    <img src="images/route_editing.jpg" alt="Edit Route" style="aspect-ratio: 9/19.5; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">Edit Route</div>
+
+    <p>While in Editing Mode,you can do the following:</p>
+    <ol>
+        <li><b>Delete:</b> Delete GPS spikes. Touch the spike and click delete from the bottom options bar.</li>
+        <li><b>Trim:</b> Trim excess/unwanted lines from the beginning/end of a route. Long press the route and click Trim Left / Trim Right. The segment to be deleted will be highlighted in red. Click on the confirmation to delete.
+        </li>
+        <li><b>Copy Segment:</b> You can copy a segment from the loaded route to another file. Long press a route to place the starting point. Click on 'Set A' from the bottom options. Repeat for the end point, and click on 'Set B'.
+        </li>
+    </ol>
+
+    <h2>AutoLog</h2>
+    <p>This does a coarse recording of your route. It is designed to be run continuously without much strain on the battery as the fine recording does. You can set the distance gap for recording. (25, 50, 100, 250, 500, and 1000m) Useful for long journeys, or as a log of where ever you have gone on a specific day.  You can view your log filtered by date. Turning off the app stops AutoLog. Open the app to turn it back on. </p>
+
+    <p>The AutoLog feature can be turned on or off from the settings. </p>
+    <p>The green round next to the close button indicate that the app is auto logging.</p>
+
+    <!-- Image Placeholder -->
+    <img src="images/AutoLog.jpeg" alt="AutoLog Screenshot" style="aspect-ratio: 9/2.1; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">AutoLog Recording Indicator</div>
+
+    <!-- Image Placeholder -->
+    <img src="images/AutoLog_normal.jpeg" alt="AutoLog+Normal Screenshot" style="aspect-ratio: 9/1.9; width: 300px; margin-left: auto; margin-right: auto;" />
+    <div class="placeholder-text">AutoLog+Normal Recording</div>
+
+    <p>You can use both AutoLog and normal logging at the same time.</p>
+
+    <h2>Comparison between AutoLog Profiles</h2>
+    <!-- <p>If we assume "Normal Recording" (logging every second or continuously) drains about 10% to 15% of your battery per hour, here is a rough estimate of how Autolog's distance gaps compare:</p> -->
+
+    <table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Profile Name</th>
+      <th>Minimum Distance Travelled (meters)</th>
+      <th>Minimum Time Elapsed (minutes)</th>
+      <th>Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>High Detail (Walking)</strong></td>
+      <td align="center">50m</td>
+      <td align="center">1 min</td>
+      <td style="max-width: 150px;">Ideal for capturing highly detailed,short-distance movements, like walking or exploring dense areas on foot.</td>
+    </tr>
+    <tr>
+      <td><strong>Standard (City Driving)</strong></td>
+      <td align="center">250m</td>
+      <td align="center">1 min</td>
+      <td>The default profile. Excellent for daily commutes and navigating through the city where stops and turns are frequent.</td>
+    </tr>
+    <tr>
+      <td><strong>Battery Saver (Road Trips)</strong></td>
+      <td align="center">1000m (1 km)</td>
+      <td align="center">5 mins</td>
+      <td>Best for long highway drives where granular location data isn't necessary, reducing battery consumption significantly.</td>
+    </tr>
+    <tr>
+      <td><strong>Ultra Saver</strong></td>
+      <td align="center">5000m (5 km)</td>
+      <td align="center">15 mins</td>
+      <td>Maximum battery conservation. Only logs location sparsely over massive distances.</td>
+    </tr>
+  </tbody>
+</table>
+<p><em><strong>Note:</strong> For a location to be logged by the Auto Logger, <strong>both</strong> the distance condition and the time condition must be met relative to the last recorded point.</em></p>
+
+    <h2>DIGIPIN</h2>
+    <p>You can turn on/off the display of DIGIPIN from the settings. It will be shown along with the place names at the bottom of the main display. </p>
+
+    <h2>What is DIGIPIN?</h2>
+    <p>(DIGIPIN (Digital Postal Index Number) is a nationwide, geo-coded addressing system created by India Post, in collaboration with IIT Hyderabad and ISRO.) </p>
+
+    <h2>How It Works</h2>
+    <p><b>The Grid System:</b> India is divided into a massive grid of tiny 4m × 4m squares.</p>
+    <p><b>The Code:</b> An algorithmic formula translates the exact coordinates of a square into a unique 10-digit code (e.g., 87C9K2M3PF).</p>
+
+    <p><b>No Personal Data:</b> The code is purely derived from geography.
+        It does not store or share any personal, individual,
+        or property data, making it completely private and secure.</p>
+
+    <hr style="border: 1px solid var(--border-color); margin: 40px 0;">
+
+    <p><em><b>WayLog</b></em> is in the development stage, and you can expect more useful and exciting features. Keep updating the app.</p>
+    <p>Hope you enjoy <em><b>WayLog</b></em> the same way I enjoyed creating it. <br></p>
+    
+    <p>Have Happy and safe Journeys.</p>
+
+    <p>You can contact me at: <a href="mailto:santhosh.erehwon@gmail.com" style="color: var(--accent-color);">santhosh.erehwon@gmail.com</a></p>
+    <p><em><b>Santhosh Babu A</b></em></p>
+
+</div>
+
+</body>
+</html>

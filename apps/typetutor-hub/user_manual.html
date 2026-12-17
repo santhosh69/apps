@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeTutor Hub — User Manual</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-elevated: #1e293b;
+      --bg-card: #162032;
+      --bg-code: #0b1120;
+      --border: #2c3b55;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 240px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-print {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-print:hover {
+      background: #27354d;
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      padding: 28px 24px 64px;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      align-self: start;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 10px 10px;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      margin-bottom: 2px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: var(--accent-soft);
+      color: #fff;
+    }
+
+    .nav-sub {
+      list-style: none;
+      padding-left: 14px;
+      margin: 2px 0 6px;
+    }
+
+    .nav-sub a {
+      font-size: 0.83rem;
+      padding: 5px 10px;
+    }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(34, 197, 94, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    section.manual-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      scroll-margin-top: 86px;
+    }
+
+    section.manual-section h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.38rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section.manual-section h3 {
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+      color: #fff;
+      scroll-margin-top: 86px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: #93c5fd;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0 16px;
+      overflow: hidden;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout.tip {
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .callout.danger {
+      border-left-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    /* Step Cards */
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .step-body h4 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .feature-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .feature-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-online {
+      background: var(--green-soft);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-viewer {
+      background: var(--accent-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .status-standby {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    /* Troubleshooting Accordion */
+    details.trouble-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.trouble-item summary {
+      padding: 14px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.trouble-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.trouble-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    details.trouble-item[open] summary::after {
+      content: "−";
+    }
+
+    details.trouble-item .trouble-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.93rem;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 16px 24px 36px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .search-box {
+        width: 170px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111827;
+      }
+      .topbar, .sidebar, .copy-btn {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+      }
+      section.manual-section, .hero, .step-card, .feature-box, details.trouble-item {
+        background: #fff !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      code, .code-block pre {
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">TT</div>
+      <div>
+        <h1>TypeTutor Hub — User Manual</h1>
+        <span>Classroom Server, Student Sync, Live Monitoring &amp; Troubleshooting</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <input id="searchInput" class="search-box" type="search" placeholder="Filter manual topics..." aria-label="Filter manual topics" />
+      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Table of Contents">
+      <div class="sidebar-title">Contents</div>
+      <ul class="nav-list">
+        <li><a href="#overview">1. Overview &amp; Architecture</a></li>
+        <li>
+          <a href="#setup-hub">2. Setting Up the Master Hub</a>
+          <ul class="nav-sub">
+            <li><a href="#hub-install">Installation &amp; First Launch</a></li>
+            <li><a href="#hub-service">24/7 Windows Service</a></li>
+            <li><a href="#hub-cli">Command-Line Options</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#connect-tutor">3. Connecting TypeTutor to Hub</a>
+          <ul class="nav-sub">
+            <li><a href="#auto-discovery">Automatic LAN Discovery</a></li>
+            <li><a href="#manual-ini">Manual Setup (Settings.ini)</a></li>
+            <li><a href="#labkey-sync">LabKey &amp; Remote Push</a></li>
+            <li><a href="#verify-tutor">Verifying Connection</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#remote-viewer">4. Viewer Mode, VPN &amp; Android</a>
+          <ul class="nav-sub">
+            <li><a href="#viewer-mode">Windows Viewer Mode</a></li>
+            <li><a href="#vpn-mode">VPN / Remote Master</a></li>
+            <li><a href="#android-app">Android Companion App</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#features">5. TypeTutor Hub Features</a>
+          <ul class="nav-sub">
+            <li><a href="#kpi-bar">Status Bar &amp; KPI Cards</a></li>
+            <li><a href="#tab-live">Live Classroom Monitor</a></li>
+            <li><a href="#tab-reports">Batch Reports &amp; Excel Export</a></li>
+            <li><a href="#tab-students">Students &amp; Batches</a></li>
+            <li><a href="#tray-mode">System Tray Operation</a></li>
+          </ul>
+        </li>
+        <li><a href="#troubleshooting">6. Troubleshooting Guide</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="hero">
+        <h2>TypeTutor Hub Complete Guide</h2>
+        <p>
+          <strong>TypeTutor Hub</strong> is the central classroom server and teacher dashboard for <strong>TypeTutor</strong>.
+          It collects real-time typing telemetry from student workstations, distributes student rosters and passwords across the lab,
+          and generates batch performance reports.
+        </p>
+        <div class="pill-row">
+          <span class="pill">HTTP API: TCP Port <strong>5050</strong></span>
+          <span class="pill">LAN Discovery: UDP Port <strong>45454</strong></span>
+          <span class="pill">Service: <strong>TypeTutorHubService</strong></span>
+          <span class="pill">Default LabKey: <strong>TypeTutorLab1</strong></span>
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section id="overview" class="manual-section">
+        <h2>1. Overview &amp; Architecture</h2>
+        <p>
+          TypeTutor Hub is designed around a <strong>single-Master</strong> classroom architecture so all student workstations report to one authoritative database without conflicts.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Mode / Component</th>
+              <th>Role</th>
+              <th>Status Indicator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Master Hub</strong></td>
+              <td>Runs the HTTP REST server (port <code>5050</code>), UDP discovery responder (port <code>45454</code>), and SQLite database. Accepts telemetry, student syncs, and roster imports.</td>
+              <td><span class="status-badge status-online">● Master Hub Online: http://&lt;IP&gt;:5050</span></td>
+            </tr>
+            <tr>
+              <td><strong>Viewer Mode</strong></td>
+              <td>Opened automatically when another Master Hub is already active on the LAN or configured via VPN. Displays live classroom data, reports, and student management remotely.</td>
+              <td><span class="status-badge status-viewer">👁️ Viewer Mode - Connected to: &lt;Server&gt;</span></td>
+            </tr>
+            <tr>
+              <td><strong>Standby Mode</strong></td>
+              <td>Initial state on a fresh PC before you explicitly start the Master Hub or connect to a remote Master via VPN.</td>
+              <td><span class="status-badge status-standby">⚪ Hub Standby - Service Not Started</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>Database Storage Location</strong>
+          TypeTutor Hub stores its SQLite database in <code>C:\ProgramData\TypeTutorHub\TypeTutorHub.db</code> (using WAL mode) so both the Windows Service and the Teacher Dashboard GUI share the same data. If <code>ProgramData</code> is not writable, it falls back to <code>%LOCALAPPDATA%\TypeTutorHub\TypeTutorHub.db</code>.
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="setup-hub" class="manual-section">
+        <h2>2. Setting Up the Master Hub (Teacher PC)</h2>
+
+        <h3 id="hub-install">2.1 Installation &amp; First Launch</h3>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Run the Installer as Administrator</h4>
+              <p>Install <code>TypeTutor.Hub</code> using the setup package (e.g., <code>TypeTutor_Hub_Setup_v1.1.1.exe</code>). The installer places <code>TypeTutor.Hub.exe</code> and <code>Student_Roster_Template.xlsx</code> into <code>Program Files\TypeTutor.Hub</code>.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Launch TypeTutor Hub</h4>
+              <p>Open <strong>TypeTutor.Hub</strong> from the Desktop or Start Menu. On first launch, if no other Master Hub is detected on the network, it starts in <strong>Standby Mode</strong>.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Click "▶ Start Master Hub"</h4>
+              <p>TypeTutor Hub will check the network for any existing Master Hub. If none is found, it asks whether you want to register and start it as a <strong>24/7 Windows Service</strong>.</p>
+              <ul>
+                <li><strong>Yes (Recommended):</strong> Installs <code>TypeTutorHubService</code> (auto-start on boot), opens Windows Firewall ports (TCP <code>5050</code> &amp; UDP <code>45454</code>), and registers the HTTP URL reservation.</li>
+                <li><strong>No:</strong> Runs the Master Hub in-process while the dashboard window is open.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="hub-service">2.2 24/7 Windows Background Service</h3>
+        <p>
+          Running <code>TypeTutorHubService</code> ensures workstations can always sync rosters and results even when the Teacher Dashboard window is closed or the teacher is logged out.
+          Once configured, launching <code>TypeTutor.Hub.exe</code> automatically verifies that the service is running and connects to it.
+        </p>
+
+        <h3 id="hub-cli">2.3 Command-Line Options (Administrators)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>(no arguments)</em></td>
+              <td>Opens the Teacher Dashboard GUI (single instance; restores existing window if already open).</td>
+            </tr>
+            <tr>
+              <td><code>--tray</code> / <code>-t</code></td>
+              <td>Launches the dashboard minimized to the Windows System Tray notification area.</td>
+            </tr>
+            <tr>
+              <td><code>--install</code> / <code>-i</code></td>
+              <td>Registers <code>TypeTutorHubService</code>, configures Windows Firewall &amp; URL ACLs, and starts the service (Run as Administrator).</td>
+            </tr>
+            <tr>
+              <td><code>--uninstall</code> / <code>-u</code></td>
+              <td>Stops and removes <code>TypeTutorHubService</code> and cleans up firewall rules (Run as Administrator).</td>
+            </tr>
+            <tr>
+              <td><code>--console</code> / <code>-c</code></td>
+              <td>Runs the Hub server directly in a terminal window for diagnostics (press <code>Q</code> or <code>Ctrl+C</code> to stop).</td>
+            </tr>
+            <tr>
+              <td><code>--service</code> / <code>-s</code></td>
+              <td>Internal flag used by Windows Service Control Manager to run headless.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="connect-tutor" class="manual-section">
+        <h2>3. Connecting TypeTutor (Client) to TypeTutor Hub</h2>
+        <p>
+          The student <strong>TypeTutor</strong> application connects to TypeTutor Hub automatically on startup, on the Login screen, and during typing sessions. No manual IP entry is required on standard classroom LANs.
+        </p>
+
+        <h3 id="auto-discovery">3.1 Automatic Connection Flow (3-Stage Discovery)</h3>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Saved URL Check (<code>Settings.ini</code>)</h4>
+              <p>If <code>ServerHubUrl</code> is already saved in <code>Settings.ini</code>, TypeTutor pings <code>&lt;ServerHubUrl&gt;/api/info</code> first. If reachable, it connects immediately.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>UDP Broadcast Discovery (Port <code>45454</code>)</h4>
+              <p>If no saved URL responds, TypeTutor broadcasts <code>TYPETUTOR_PING:&lt;MachineName&gt;</code> across all active IPv4 subnet broadcast addresses. The Master Hub replies with <code>TYPETUTOR_PONG</code> containing its HTTP URL and <code>LabKey</code>.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>HTTP Subnet Scan Fallback (Port <code>5050</code>)</h4>
+              <p>If UDP broadcasts are blocked by a switch, router, or firewall, TypeTutor automatically performs a parallel scan of the local <code>/24</code> subnet(s) on port <code>5050</code> (<code>/api/info</code>) to locate the Hub.</p>
+            </div>
+          </div>
+        </div>
+        <p>
+          Once discovered, TypeTutor automatically saves the Hub address to <code>Settings.ini</code>, syncs any pending offline typing results, downloads the latest student roster, and fetches the logged-in student's performance history.
+        </p>
+
+        <h3 id="manual-ini">3.2 Manual Configuration via <code>Settings.ini</code></h3>
+        <p>
+          If workstations are on a different VLAN/subnet where automatic discovery cannot reach the Hub, or if you want to pin a static Hub IP, edit <code>Settings.ini</code> in the TypeTutor application folder:
+        </p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>[Network]
+LabKey=TypeTutorLab1
+ServerHubUrl=http://192.168.1.3:5050</pre>
+        </div>
+        <div class="callout tip">
+          <strong>Tip: Copy the Hub URL in One Click</strong>
+          On the Teacher Dashboard, click the green status label (<code>● Master Hub Online: http://...</code>) in the top-right corner to copy the exact Master Hub URL to your clipboard.
+        </div>
+
+        <h3 id="labkey-sync">3.3 Understanding <code>LabKey</code> &amp; Pushing Config Remotely</h3>
+        <ul>
+          <li><strong>Automatic Adoption:</strong> Workstations left on the default <code>LabKey=TypeTutorLab1</code> (or blank) automatically adopt the Master Hub's <code>LabKey</code> when they connect.</li>
+          <li><strong>Classroom Isolation:</strong> If a workstation has a different custom <code>LabKey</code> configured, it will ignore Hubs with a mismatched <code>LabKey</code>.</li>
+          <li><strong>Remote Push:</strong> On the Master Hub, click <strong>📡 Push Config to Workstations</strong>, enter the desired <code>LabKey</code>, and click OK. Every connected workstation will automatically update its <code>Settings.ini</code> on its next telemetry heartbeat.</li>
+        </ul>
+
+        <h3 id="verify-tutor">3.4 Verifying the Connection on TypeTutor</h3>
+        <ul>
+          <li><strong>Login Screen Status:</strong> Look at the sync status label on the student login screen:
+            <ul>
+              <li><span class="status-badge status-online">● Hub Online (X students synced)</span> — Connected and roster is up to date.</li>
+              <li><span class="status-badge status-standby">⚡ Offline Mode (Click to retry Hub sync)</span> — Hub not reached; click the label at any time to retry discovery and sync.</li>
+            </ul>
+          </li>
+          <li><strong>Tutor Window Title Bar:</strong> Displays <code>TypeTutor - Ver: ... ● Online</code> when actively connected to the Hub.</li>
+          <li><strong>Offline Resilience:</strong> If the Hub goes offline mid-class, students can continue practicing normally. Completed exercises are queued locally and uploaded automatically as soon as the Hub reconnects.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="remote-viewer" class="manual-section">
+        <h2>4. Viewer Mode, VPN &amp; Android Companion App</h2>
+
+        <h3 id="viewer-mode">4.1 Windows Viewer Mode (Same LAN)</h3>
+        <p>
+          If you open <code>TypeTutor.Hub.exe</code> on a second teacher PC on the same LAN while a Master Hub is already running, it automatically enters <strong>👁️ Viewer Mode</strong>. You can monitor live workstations, view/export reports, import students, and clear passwords remotely without creating a conflicting server.
+        </p>
+
+        <h3 id="vpn-mode">4.2 VPN / Remote Master Mode (<code>🌐 VPN / IP</code>)</h3>
+        <p>
+          To monitor a classroom Hub from outside the local network (e.g., over Tailscale, WireGuard, or OpenVPN):
+        </p>
+        <ol>
+          <li>Click <strong>🌐 VPN / IP</strong> in the top-right bar of TypeTutor Hub (available in Standby or Viewer Mode).</li>
+          <li>Check <strong>Enable VPN / Remote Master connection</strong>.</li>
+          <li>Enter the Master Hub's VPN IP or URL (for example, <code>100.64.0.5</code> or <code>http://100.64.0.5:5050</code>).</li>
+          <li>Click <strong>Save &amp; Apply</strong>. The Hub tests <code>/api/info</code> over TCP port <code>5050</code> and switches to Viewer Mode.</li>
+        </ol>
+        <div class="callout">
+          <strong>Saved VPN IP</strong>
+          Unchecking <em>Enable VPN / Remote Master connection</em> preserves your saved VPN IP so you can toggle remote monitoring on and off anytime.
+        </div>
+
+        <h3 id="android-app">4.3 TypeTutor Hub Android Companion App</h3>
+        <p>
+          Teachers can also monitor the classroom from an Android device using the <strong>TypeTutor Hub Android</strong> app:
+        </p>
+        <ul>
+          <li><strong>LAN Auto-Discovery:</strong> Tap the connection icon to discover the Master Hub on the local Wi-Fi network.</li>
+          <li><strong>Manual / VPN Connection:</strong> Enter the Master Hub IP/URL in the Connection Sheet and choose LAN or VPN mode to view Live Monitor, Students, and Reports on mobile.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="features" class="manual-section">
+        <h2>5. TypeTutor Hub Features</h2>
+
+        <h3 id="kpi-bar">5.1 Top Status Bar &amp; Live KPI Cards</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>ACTIVE WORKSTATIONS</h4>
+            <p>Total number of student PCs currently online and sending telemetry heartbeats.</p>
+          </div>
+          <div class="feature-box">
+            <h4>CLASSROOM AVG SPEED</h4>
+            <p>Real-time average typing speed across active students measured in <strong>CPH</strong> (Characters Per Hour).</p>
+          </div>
+          <div class="feature-box">
+            <h4>CLASSROOM AVG ACCURACY</h4>
+            <p>Real-time average typing accuracy percentage across active workstations.</p>
+          </div>
+          <div class="feature-box">
+            <h4>DISTRACTED / IDLE (&gt;2 MIN)</h4>
+            <p>Highlights how many active students have been idle for more than 2 minutes.</p>
+          </div>
+        </div>
+
+        <h3 id="tab-live">5.2 Live Classroom Monitor Tab</h3>
+        <p>Displays a real-time table of every active workstation with columns for:</p>
+        <p><code>Class No</code>, <code>Student Name</code>, <code>Batch</code>, <code>Workstation</code>, <code>Current Exercise</code>, <code>Speed (CPH)</code>, <code>Errors</code>, <code>Accuracy</code>, <code>Total Time</code>, <code>Time Typed</code>, <code>Idle Time</code>, and <code>Status</code>.</p>
+        <ul>
+          <li><strong>Filter Batch:</strong> Focus on a single batch or view all batches.</li>
+          <li><strong>Sort By &amp; Direction:</strong> Sort by any metric (e.g., Speed, Accuracy, Idle Time, Class No) using the dropdown and <strong>▲ Asc / ▼ Desc</strong> button, or click any column header.</li>
+          <li><strong>Persistent Layout:</strong> Custom column widths and splitter positions are remembered automatically.</li>
+        </ul>
+
+        <h3 id="tab-reports">5.3 Batch Reports &amp; Excel Export Tab</h3>
+        <ul>
+          <li><strong>Date &amp; Batch Filtering:</strong> Select a <strong>Batch</strong> and <strong>From / To</strong> dates, or use the quick <strong>Today</strong> and <strong>This Week</strong> buttons.</li>
+          <li><strong>🔍 View Report:</strong> Loads aggregated typing results for the selected range.</li>
+          <li><strong>📥 Export to Excel (.xlsx):</strong> Saves the report as a formatted <code>.xlsx</code> workbook (default name: <code>TypeTutor_Report_YYYYMMDD_HHMM.xlsx</code>) and offers to open it immediately.</li>
+        </ul>
+
+        <h3 id="tab-students">5.4 Students &amp; Batches Tab</h3>
+        <ul>
+          <li><strong>📁 Import Students (.xlsx):</strong> Bulk-import a student roster from an Excel workbook. The first row of <code>Sheet1</code> must contain headers matching <code>ClassNo</code> (or <code>Roll</code>), <code>Batch</code>, and <code>Name</code> (or <code>Student</code>). Use <code>Student_Roster_Template.xlsx</code> in the installation folder as a template. Imported students are automatically synced to all workstations.</li>
+          <li><strong>Search &amp; Batch Filter:</strong> Instantly filter students by Name, Class No, Batch, or Password status.</li>
+          <li><strong>Student Performance Trends:</strong> Click any student row to inspect their <strong>Exercise Split</strong> and speed/accuracy trends on the right-hand detail panel (filterable by <strong>Exercise</strong>).</li>
+          <li><strong>🔑 Clear Password:</strong> Right-click any student row and select <strong>Clear Password (&lt;Name&gt;)</strong> to reset a forgotten password. The student can then log in without a password or set a new one.</li>
+        </ul>
+
+        <h3 id="tray-mode">5.5 System Tray &amp; Background Operation</h3>
+        <p>
+          Launching with <code>--tray</code> minimizes TypeTutor Hub to the Windows System Tray. Double-click the tray icon to restore the dashboard, or right-click for quick status and exit options.
+        </p>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="troubleshooting" class="manual-section">
+        <h2>6. Troubleshooting Guide</h2>
+
+        <details class="trouble-item" open>
+          <summary>TypeTutor client stays in "⚡ Offline Mode" and cannot find the Hub</summary>
+          <div class="trouble-body">
+            <ol>
+              <li><strong>Confirm the Master Hub is Online:</strong> On the teacher PC, verify the top-right status shows green <code>● Master Hub Online: http://&lt;IP&gt;:5050</code> (not Standby).</li>
+              <li><strong>Check Windows Firewall on the Hub PC:</strong> Both TCP port <code>5050</code> and UDP port <code>45454</code> must allow inbound connections. Run the following in an elevated Command Prompt on the Hub PC:
+                <div class="code-block">
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  <pre>netsh advfirewall firewall add rule name="TypeTutor Hub Service (HTTP 5050)" dir=in action=allow protocol=TCP localport=5050
+netsh advfirewall firewall add rule name="TypeTutor Hub Service (UDP 45454)" dir=in action=allow protocol=UDP localport=45454</pre>
+                </div>
+              </li>
+              <li><strong>Check Network Profile &amp; Subnets:</strong> Ensure the Hub PC and workstations are on the same LAN/subnet (or Wi-Fi AP isolation is disabled). If they are on different subnets, set <code>ServerHubUrl=http://&lt;HUB_IP&gt;:5050</code> manually in the client's <code>Settings.ini</code>.</li>
+              <li><strong>Check for Stale IP in <code>Settings.ini</code>:</strong> If the Hub PC's IP address changed, update or clear <code>ServerHubUrl=</code> in <code>Settings.ini</code> and click the sync status label on the TypeTutor login screen to re-discover.</li>
+              <li><strong>Check <code>LabKey</code> Mismatch:</strong> If the client has a custom <code>LabKey</code> that differs from the Hub's <code>LabKey</code>, set <code>LabKey=TypeTutorLab1</code> (or match the Hub's key) in <code>Settings.ini</code>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>Master Hub fails to start or shows "Access is denied" / Startup Error</summary>
+          <div class="trouble-body">
+            <p>Windows restricts non-administrative users from binding wildcard HTTP listeners (<code>http://+:5050/</code>).</p>
+            <ul>
+              <li><strong>Recommended Fix:</strong> Run <code>TypeTutor.Hub.exe --install</code> as Administrator (or choose <strong>Yes</strong> when prompted to install the Windows Service). This registers the URL ACL and service permissions automatically.</li>
+              <li><strong>Manual URL Reservation:</strong> Run in an elevated Command Prompt:
+                <div class="code-block">
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  <pre>netsh http add urlacl url=http://+:5050/ user=Everyone</pre>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>"Active Master Hub already exists on the network" message appears</summary>
+          <div class="trouble-body">
+            <p>
+              To prevent split-brain databases, TypeTutor Hub allows only <strong>one Master Hub</strong> per network. When another active Master Hub is detected, the message displays its computer name and URL, and your dashboard automatically switches to <strong>Viewer Mode</strong>.
+            </p>
+            <p>
+              If you intentionally want to move the Master Hub to a different PC, stop <code>TypeTutorHubService</code> (or close the in-process Hub) on the old PC first, then click <strong>▶ Start Master Hub</strong> on the new PC.
+            </p>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>Windows Service (<code>TypeTutorHubService</code>) will not start or blocks an update</summary>
+          <div class="trouble-body">
+            <ul>
+              <li>Open an Administrator Command Prompt and check/restart the service:
+                <div class="code-block">
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  <pre>sc query TypeTutorHubService
+sc stop TypeTutorHubService
+sc start TypeTutorHubService</pre>
+                </div>
+              </li>
+              <li>Test the server directly in foreground console mode to view live startup output:
+                <div class="code-block">
+                  <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                  <pre>TypeTutor.Hub.exe --console</pre>
+                </div>
+              </li>
+              <li>Verify that <code>C:\ProgramData\TypeTutorHub\</code> is writable (not locked by antivirus or read-only permissions).</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>"Master Hub Unreachable" when connecting via VPN / Remote Master</summary>
+          <div class="trouble-body">
+            <ul>
+              <li>Confirm the VPN tunnel (e.g., Tailscale, WireGuard) is connected on both the Master Hub PC and the remote Viewer PC.</li>
+              <li>Verify you can reach <code>http://&lt;VPN_IP&gt;:5050/api/info</code> in a browser on the remote PC.</li>
+              <li>Ensure Windows Firewall on the Master Hub PC allows TCP port <code>5050</code> on the VPN/Private/Public profile.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>Excel student import reports "No students found"</summary>
+          <div class="trouble-body">
+            <ul>
+              <li>Ensure the file is saved as <code>.xlsx</code> (not <code>.xls</code> or <code>.csv</code>).</li>
+              <li>Place the student list on the <strong>first worksheet</strong> (<code>Sheet1</code>) with column headers in Row 1 containing <code>ClassNo</code> (or <code>Roll</code>), <code>Batch</code>, and <code>Name</code> (or <code>Student</code>).</li>
+              <li>Use <code>Student_Roster_Template.xlsx</code> in the TypeTutor Hub installation folder as a starting point.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="trouble-item">
+          <summary>Student results or password changes are not appearing on workstations</summary>
+          <div class="trouble-body">
+            <ul>
+              <li>Workstations sync rosters on login screen load and when clicking the sync status label (<code>● Hub Online</code> / <code>⚡ Offline Mode</code>).</li>
+              <li>If a workstation was offline when a student completed an exercise, results are stored locally and automatically uploaded when the Hub connection is restored.</li>
+              <li>In the Hub Dashboard, switch tabs or wait for the live refresh timer to see newly synced records.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    TypeTutor Hub User Manual &bull; Local Classroom Server &amp; Telemetry Dashboard
+  </footer>
+
+  <script>
+    // Copy-to-clipboard for command/config blocks
+    function copyCode(btn) {
+      const pre = btn.parentElement.querySelector("pre");
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+
+    // Live topic filter
+    const searchInput = document.getElementById("searchInput");
+    const sections = Array.from(document.querySelectorAll("section.manual-section"));
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      sections.forEach(sec => {
+        if (!query) {
+          sec.classList.remove("hidden-by-search");
+          return;
+        }
+        const match = sec.innerText.toLowerCase().includes(query);
+        sec.classList.toggle("hidden-by-search", !match);
+      });
+    });
+
+    // Highlight active TOC link on scroll
+    const navLinks = Array.from(document.querySelectorAll(".sidebar a"));
+    const targets = navLinks
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+      const scrollPos = window.scrollY + 120;
+      targets.forEach(el => {
+        if (el.offsetTop <= scrollPos) {
+          currentId = el.id;
+        }
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

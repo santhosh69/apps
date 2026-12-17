@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapShare v1.9.1 — User Manual</title>
+  <style>
+    :root {
+      --bg-dark: #0e1017;
+      --bg-surface: #161b26;
+      --card-bg: #1e2433;
+      --card-border: #2e364a;
+      --input-bg: #131722;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --accent-green: #10b981;
+      --accent-green-soft: rgba(16, 185, 129, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.14);
+      --accent-cyan: #38bdf8;
+      --sidebar-width: 280px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--card-border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 24px 18px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin: 18px 0 8px 8px;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: var(--accent-blue-soft);
+      color: #93c5fd;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 40px 48px 80px;
+      max-width: 1060px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1a2338 0%, #141926 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue-soft);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .badge-green {
+      background: var(--accent-green-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-cyan {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 760px;
+    }
+
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 24px;
+    }
+
+    h2.section-title {
+      font-size: 22px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 22px 0 10px;
+      color: #e2e8f0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #cbd5e1;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: #cbd5e1;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 16px 0 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-left: 4px solid;
+      font-size: 14px;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .callout-tip {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .callout-security {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-green);
+    }
+
+    .callout-warn {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #171c29;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #f8fafc;
+      background: #2b3347;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      box-shadow: inset 0 -1px 0 #1e293b;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      background: #171c29;
+      border: 1px solid var(--card-border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+
+    pre {
+      background: #131722;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hidden-section {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+      }
+      body {
+        flex-direction: column;
+      }
+      .main {
+        margin-left: 0;
+        padding: 24px 20px 60px;
+      }
+    }
+
+    @media print {
+      .sidebar, .search-box {
+        display: none;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .main {
+        margin-left: 0;
+        max-width: 100%;
+      }
+      .card, table, .hero {
+        border-color: #ccc;
+        background: #fff;
+        color: #111;
+      }
+      p, li, td {
+        color: #222;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h1>SnapShare</h1>
+        <span>User Manual &bull; v1.9.1</span>
+      </div>
+    </div>
+
+    <input type="text" id="manualSearch" class="search-box" placeholder="Filter manual topics..." aria-label="Filter manual topics" />
+
+    <div class="nav-group-title">Getting Started</div>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview &amp; Architecture</a></li>
+      <li><a href="#quickstart">Quick Start Guide</a></li>
+      <li><a href="#connections">Connection Methods</a></li>
+    </ul>
+
+    <div class="nav-group-title">Windows Desktop App</div>
+    <ul class="nav-links">
+      <li><a href="#dashboard">Main Dashboard</a></li>
+      <li><a href="#session-window">Remote Session Window</a></li>
+      <li><a href="#file-transfer">File Transfer Manager</a></li>
+      <li><a href="#privacy-lock">Screen Privacy &amp; Lock</a></li>
+      <li><a href="#settings">Application Settings</a></li>
+      <li><a href="#service-cli">Windows Service &amp; CLI</a></li>
+    </ul>
+
+    <div class="nav-group-title">Android Companion</div>
+    <ul class="nav-links">
+      <li><a href="#android-home">Android Home &amp; Lock</a></li>
+      <li><a href="#android-viewer">Android Viewer &amp; Modes</a></li>
+    </ul>
+
+    <div class="nav-group-title">Reference</div>
+    <ul class="nav-links">
+      <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-blue">Serverless Direct P2P</span>
+        <span class="badge badge-green">AES-256-GCM Encrypted</span>
+        <span class="badge badge-cyan">Windows &amp; Android</span>
+      </div>
+      <h2>SnapShare User Manual</h2>
+      <p>
+        SnapShare is a direct peer-to-peer (P2P) remote desktop, screen sharing, and file transfer application.
+        It connects your Windows PCs and Android devices directly over TCP port <code>5288</code> with zero intermediate
+        relay servers, end-to-end encryption, and up to 60 FPS low-latency streaming.
+      </p>
+    </div>
+
+    <!-- SECTION: OVERVIEW -->
+    <section id="overview" data-topic="overview architecture p2p encryption bandwidth tiles">
+      <h2 class="section-title">1. Overview &amp; Core Architecture</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Direct Peer-to-Peer</h4>
+          <p>All screen frames, mouse/keyboard input, clipboard data, and file transfers travel directly between host and viewer over <code>TCP 5288</code>—never through a central media relay.</p>
+        </div>
+        <div class="card">
+          <h4>End-to-End Encryption</h4>
+          <p>Sessions use hardware-accelerated <strong>AES-256-GCM</strong> authenticated encryption with keys derived via <strong>HKDF-SHA256</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>Smart Dirty-Tile Streaming</h4>
+          <p>Static screens consume <strong>0 bytes</strong>. Only modified screen tiles are compressed and sent, with automatic full keyframes every 150 frames or on resolution changes.</p>
+        </div>
+        <div class="card">
+          <h4>60 FPS &amp; 100 Hz Input</h4>
+          <p>Streams up to 60 FPS with 100 Hz input sampling and optional <strong>Local Cursor Projection</strong> for instantaneous 0ms pointer feedback.</p>
+        </div>
+      </div>
+      <p>
+        When the host desktop is locked (Windows sign-in / UAC screen), capture automatically throttles to <strong>2 FPS</strong> to conserve resources while keeping remote login responsive.
+      </p>
+    </section>
+
+    <!-- SECTION: QUICK START -->
+    <section id="quickstart" data-topic="quickstart start connect host viewer">
+      <h2 class="section-title">2. Quick Start Guide</h2>
+      <h3>Sharing This PC (Host)</h3>
+      <ol>
+        <li>Launch <code>SnapShare.exe</code> on the PC you want to access.</li>
+        <li>Under <strong>THIS DESK</strong>, note your 9-digit <strong>Desk ID</strong> or click <strong>⚡ Copy Invite Ticket</strong>.</li>
+        <li>Share the Desk ID or Invite Ticket (<code>snapshare://connect/...</code>) with your viewer device.</li>
+        <li>When a viewer connects, click <strong>Accept &amp; Share</strong> in the incoming approval modal (or configure <em>Unattended Access</em> in Settings to skip manual approval).</li>
+      </ol>
+
+      <h3>Connecting to Another PC (Viewer)</h3>
+      <ol>
+        <li>Open SnapShare on Windows or Android.</li>
+        <li>Paste the <strong>Invite Ticket</strong>, enter the 9-digit <strong>Desk ID</strong>, or type an <code>IP:Port</code> (for example <code>192.168.1.50:5288</code>).</li>
+        <li>Optionally enter the host's <strong>Unattended Access Password</strong>.</li>
+        <li>Click <strong>Connect to Desk</strong> (or pick a host directly from <strong>Saved Desks</strong> or <strong>LAN Desks</strong>).</li>
+      </ol>
+    </section>
+
+    <!-- SECTION: CONNECTION METHODS -->
+    <section id="connections" data-topic="connection methods invite ticket lan discovery cloudflare signaling tailscale upnp wan">
+      <h2 class="section-title">3. Connection &amp; Discovery Methods</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>How It Works</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>⚡ Invite Ticket</strong></td>
+            <td>Compressed <code>snapshare://connect/...</code> link containing Desk ID, endpoint candidates, port, and secret.</td>
+            <td>Fastest 1-paste setup across LAN, Tailscale, or Internet.</td>
+          </tr>
+          <tr>
+            <td><strong>📡 LAN Discovery</strong></td>
+            <td>Automatic UDP broadcast beacon discovers SnapShare hosts on the same local network.</td>
+            <td>Home or office Wi-Fi / Ethernet without typing IPs.</td>
+          </tr>
+          <tr>
+            <td><strong>🌐 Cloudflare Signaling</strong></td>
+            <td>Lightweight rendezvous service tracks your 9-digit Desk ID and dynamic IP changes (every 30 min or on IP change). Never relays screen data.</td>
+            <td>Connecting by 9-digit Desk ID over the Internet.</td>
+          </tr>
+          <tr>
+            <td><strong>🛡️ Tailscale Mesh VPN</strong></td>
+            <td>Built-in Tailscale detector displays your Tailscale IP, Tailnet, MagicDNS, and peer devices with 1-click <strong>Connect</strong>.</td>
+            <td>Secure Internet access without opening router ports.</td>
+          </tr>
+          <tr>
+            <td><strong>🔌 Direct WAN (UPnP)</strong></td>
+            <td>Optional router UPnP port mapping for <code>TCP 5288</code> (disabled by default for security).</td>
+            <td>Direct Internet connections when Tailscale is not used.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout callout-tip">
+        <strong>Tip: Right-Click to Copy</strong>
+        On the Windows Dashboard and Settings network card, right-clicking your Desk ID, Local LAN IP, Tailscale IP, or Public WAN IP copies it directly to your clipboard.
+      </div>
+    </section>
+
+    <!-- SECTION: DASHBOARD -->
+    <section id="dashboard" data-topic="dashboard main window saved desks lan desks remote sign in">
+      <h2 class="section-title">4. Windows Main Dashboard</h2>
+      <p>The main window is divided into two cards:</p>
+      <ul>
+        <li><strong>THIS DESK (Left):</strong> Displays your 9-digit Desk ID, <strong>⚡ Copy Invite Ticket</strong> button, live Local LAN / Tailscale / Public WAN / UPnP status, and the <strong>Enable Remote Windows Sign-in</strong> checkbox (installs/manages the background Windows Service so you can connect before Windows login or after <kbd>Win</kbd>+<kbd>L</kbd>).</li>
+        <li><strong>REMOTE DESK (Right):</strong> Target input box (supports <code>IP:Port</code>, Desk ID, or <code>snapshare://...</code> ticket), optional password field, <strong>Mouse and Keyboard Control</strong> toggle (uncheck for View-Only mode), <strong>Connect to Desk</strong>, and <strong>⭐ Save Desk</strong>.</li>
+      </ul>
+      <h3>Saved Desks &amp; LAN Desks Tabs</h3>
+      <p>
+        Use <strong>⭐ Save Desk</strong> to bookmark any host with a friendly name and optional password (encrypted locally with AES-256). Saved desks show a live online status dot, a <code>🔒 Saved Pwd</code> badge when credentials are stored, and 1-click <strong>Connect</strong>. Switch to <strong>📡 LAN Desks</strong> to see all active SnapShare hosts on your local subnet.
+      </p>
+    </section>
+
+    <!-- SECTION: SESSION WINDOW -->
+    <section id="session-window" data-topic="session window toolbar fullscreen quality fps resolution clipboard snip notification dock">
+      <h2 class="section-title">5. Remote Session Window</h2>
+      <p>During an active session, a floating control bar provides real-time stream tuning and remote actions:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Latency Badge (<code>-- ms</code>)</strong></td>
+            <td>Displays live round-trip ping time to the host. In Fullscreen mode, a Connection Mode badge also shows your active path (e.g., Local / Tailscale / WAN).</td>
+          </tr>
+          <tr>
+            <td><strong>Quality Profile</strong></td>
+            <td>Switch live between <code>Fast (50%)</code>, <code>Smooth (65%)</code>, <code>Balanced (80%)</code>, <code>High Def (90%)</code>, and <code>Ultra HD (95%)</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Framerate</strong></td>
+            <td>Toggle between <code>60 FPS</code> (fluid motion) and <code>30 FPS</code> (lower bandwidth).</td>
+          </tr>
+          <tr>
+            <td><strong>Resolution Limit</strong></td>
+            <td><code>Auto HD</code> downscales FHD/2K/4K host screens to 720p to save bandwidth; <code>Native</code> streams full host resolution.</td>
+          </tr>
+          <tr>
+            <td><strong>⤢ View Mode</strong></td>
+            <td>Toggle between <em>Scale-to-Fit</em> and <em>1:1 Original Resolution</em> with scrollbars.</td>
+          </tr>
+          <tr>
+            <td><strong>📁 File Transfer</strong></td>
+            <td>Opens the dual-pane File Transfer Manager (<kbd>F7</kbd>). You can also <strong>drag and drop</strong> files directly onto the session window to upload them.</td>
+          </tr>
+          <tr>
+            <td><strong>✂️ Snip</strong></td>
+            <td>Launches Snipping Tool (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) and automatically syncs the captured image to the remote host clipboard so you can paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) into the host.</td>
+          </tr>
+          <tr>
+            <td><strong>💬 Notify</strong></td>
+            <td>Opens a dialog to send a Windows toast/notification message (optional title + message) to the remote host screen (<kbd>F9</kbd>).</td>
+          </tr>
+          <tr>
+            <td><strong>⚡ Actions ▾</strong></td>
+            <td>Toggle Remote Mouse &amp; Keyboard, Pass <kbd>Alt</kbd>+<kbd>Tab</kbd> in Fullscreen, Refresh Screen (<kbd>F5</kbd>/<kbd>F8</kbd>), Send <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>, Auto-Sync Clipboard, Dock Position (Top/Bottom/Left/Right), Screen Privacy Mode, Lock Windows Workstation (<kbd>Win</kbd>+<kbd>L</kbd>), and End Session.</td>
+          </tr>
+          <tr>
+            <td><strong>🔒 Privacy Lock</strong></td>
+            <td>Left-click toggles Host Screen Privacy Mode; right-click offers Lock Windows Workstation (<kbd>Win</kbd>+<kbd>L</kbd>).</td>
+          </tr>
+          <tr>
+            <td><strong>⛶ Fullscreen / ✕</strong></td>
+            <td>Toggles borderless Fullscreen (<kbd>F11</kbd>) where the toolbar auto-hides to a top blue indicator strip, or closes the session.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout callout-tip">
+        <strong>Windows 10 Input Recovery</strong>
+        SnapShare includes automatic focus recovery and dual-channel input injection. If remote mouse or keyboard input ever feels stuck after closing a host window, press <kbd>F8</kbd> (or click <em>Refresh Screen</em>) to reset remote control focus and release any stuck keys.
+      </div>
+    </section>
+
+    <!-- SECTION: FILE TRANSFER -->
+    <section id="file-transfer" data-topic="file transfer upload download drag drop path history filter sort">
+      <h2 class="section-title">6. File Transfer Manager</h2>
+      <p>Press <kbd>F7</kbd> or click <strong>📁 File Transfer</strong> in the session bar to open the dual-pane explorer:</p>
+      <ul>
+        <li><strong>Dual Panes:</strong> Browse <strong>Local Computer (This PC)</strong> on the left and <strong>Remote Computer</strong> on the right.</li>
+        <li><strong>Quick Shortcuts:</strong> Jump to <code>Drives</code>, <code>Desktop</code>, <code>Downloads</code>, <code>Documents</code>, <code>⬆ Up</code>, or <code>🔄 Refresh</code>.</li>
+        <li><strong>Path Bar &amp; Recent History:</strong> Type any path and press <kbd>Enter</kbd>, or click the <code>▾</code> history dropdown to revisit recent local or per-desk remote folders (with individual delete buttons).</li>
+        <li><strong>Filter &amp; Sort:</strong> Filter files in real time by name and sort columns by <strong>Name</strong>, <strong>Size</strong>, or <strong>Date</strong>.</li>
+        <li><strong>Transfer Actions:</strong> Select one or more files and click <strong>Upload ➔</strong> or <strong>⬅ Download</strong>, use the right-click context menu, or drag and drop files directly onto the main Session Window.</li>
+      </ul>
+      <p>Received files on the host trigger a toast notification with an <strong>Open Folder</strong> shortcut.</p>
+    </section>
+
+    <!-- SECTION: PRIVACY & LOCK -->
+    <section id="privacy-lock" data-topic="screen privacy pseudo lock windows 11 curtain emergency unlock">
+      <h2 class="section-title">7. Screen Privacy &amp; Pseudo-Lock</h2>
+      <p>
+        When working on a remote PC in a public or shared office, you can blank the host's physical monitor while continuing to see and control it remotely:
+      </p>
+      <ul>
+        <li><strong>Styles:</strong> Choose between <em>Windows 11 Lock Screen (Style 1)</em> and <em>Minimalist Privacy Curtain (Style 2)</em> in Settings.</li>
+        <li><strong>Auto-Lock on Connect:</strong> Optionally enable the privacy screen automatically whenever a viewer connects.</li>
+        <li><strong>Host Window Protection:</strong> Keep <em>Protect SnapShare host window from remote clicks &amp; tampering</em> enabled to prevent remote viewers from altering host security settings.</li>
+      </ul>
+      <div class="callout callout-security">
+        <strong>Emergency Local Unlock</strong>
+        Someone sitting physically at the host PC can always dismiss the privacy screen immediately by pressing <kbd>Esc</kbd> <strong>3 times</strong> or clicking the Unlock control.
+      </div>
+    </section>
+
+    <!-- SECTION: SETTINGS -->
+    <section id="settings" data-topic="settings startup tray local cursor unattended password network upnp cloudflare">
+      <h2 class="section-title">8. Application Settings</h2>
+      <p>Click <strong>⚙️ Settings</strong> in the top header to configure:</p>
+      <ul>
+        <li><strong>System &amp; Startup:</strong> <em>Start SnapShare with Windows</em> (auto-start on boot) and <em>Close button minimizes to System Tray</em> (keeps host listener active in the notification area).</li>
+        <li><strong>Display &amp; Cursor:</strong> <em>Enable Local Cursor Projection</em> for 0ms local pointer rendering.</li>
+        <li><strong>Security &amp; Input Permissions:</strong> Toggle <em>Allow Remote Mouse &amp; Keyboard Control</em> (View-Only enforcement) and <em>Allow Remote File Transfer</em>.</li>
+        <li><strong>Screen Privacy &amp; Pseudo-Lock:</strong> Configure remote lock permission, auto-lock on connect, host app protection, and privacy screen style.</li>
+        <li><strong>Unattended Access:</strong> Enable password-protected direct access and set a permanent access password so trusted viewers can connect without on-screen approval.</li>
+        <li><strong>Network &amp; Router Status:</strong> Toggle <em>Direct WAN Access (Router UPnP)</em> and <em>Cloudflare Signaling</em>, and inspect Local LAN, Public WAN, UPnP status, port <code>TCP 5288</code>, and Tailscale Mesh VPN peers.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: SERVICE & CLI -->
+    <section id="service-cli" data-topic="windows service cli command line arguments minimized install uninstall">
+      <h2 class="section-title">9. Windows Service &amp; CLI Options</h2>
+      <p><code>SnapShare.exe</code> enforces a single GUI instance per user session and supports the following command-line flags:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Argument</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--minimized</code> (or <code>-minimized</code>, <code>/minimized</code>)</td><td>Starts SnapShare minimized to the Windows System Tray.</td></tr>
+          <tr><td><code>--install</code></td><td>Installs and starts <code>SnapShareService</code> (runs as <code>LocalSystem</code> for pre-login and lock screen support).</td></tr>
+          <tr><td><code>--uninstall</code></td><td>Uninstalls <code>SnapShareService</code>.</td></tr>
+          <tr><td><code>--service</code></td><td>Runs the Windows Service host entry point.</td></tr>
+          <tr><td><code>--worker [sessionId]</code></td><td>Runs the session worker process for the specified Windows session ID.</td></tr>
+          <tr><td><code>--trigger-sas</code></td><td>Triggers the Windows Secure Attention Sequence (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION: ANDROID HOME -->
+    <section id="android-home" data-topic="android app lock biometrics home saved desks lan discovery connect modal">
+      <h2 class="section-title">10. Android Companion: Home &amp; Security</h2>
+      <ul>
+        <li><strong>App Lock Gate:</strong> Protects your saved desks and remote access using your Android device's Biometrics, PIN, or Pattern. Automatically re-locks after <strong>5 minutes</strong> in the background (configurable via the Security Settings icon).</li>
+        <li><strong>Saved Desks:</strong> Bookmark hosts with a friendly name, address/ticket, and optional password, with live online status indicators.</li>
+        <li><strong>LAN Discovery:</strong> Automatically lists SnapShare hosts on your local Wi-Fi network for 1-tap connection.</li>
+        <li><strong>Connect Modal:</strong> Switch between <strong>Direct Connect</strong> (IP:Port or 9-digit Desk ID + password) and <strong>Invite Ticket</strong> (<code>snapshare://connect/...</code>).</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: ANDROID VIEWER -->
+    <section id="android-viewer" data-topic="android viewer touch trackpad view only quick keys zoom sensitivity">
+      <h2 class="section-title">11. Android Viewer &amp; Controls</h2>
+      <h3>Three Input Modes (Top Toolbar Pill)</h3>
+      <ul>
+        <li><strong>View / View Only:</strong> Safely observe the remote screen without sending clicks. A bottom bar provides quick access to <strong>Message Host</strong> and <strong>Take Control</strong>.</li>
+        <li><strong>Touch:</strong> Direct touch mapping—tap anywhere on the screen to click at that exact location.</li>
+        <li><strong>Pad (Trackpad):</strong> Relative virtual mouse cursor with adjustable sensitivity (<code>Precise 1.0x</code>, <code>Normal 1.6x</code>, <code>Fast 2.2x</code>).</li>
+      </ul>
+      <h3>Quick Keys Bar &amp; Stream Menu</h3>
+      <ul>
+        <li><strong>Zoom Controls:</strong> Zoom Out, tap the percentage (e.g., <code>100%</code>) to reset, or Zoom In.</li>
+        <li><strong>Interactive Quick Keys:</strong> <code>Left Click</code>, <code>Hold Drag</code> / <code>Release</code> (drag lock), <code>Right Click</code>, <code>Win</code>, <code>Ctrl+Alt+Del</code>, <code>Esc</code>, <code>Type</code> (text input dialog), and <code>Notify</code> (message host).</li>
+        <li><strong>Stream Settings Menu (tune icon):</strong> Shows live metrics (<code>FPS | ms | AES-GCM</code>), input mode &amp; trackpad speed, Quality (<code>45%</code> / <code>70%</code> / <code>85%</code>), Framerate (<code>60</code> / <code>30 FPS</code>), Resolution (<code>Native</code> / <code>AutoHD Scale</code>), Send Message, and <strong>Lock Remote Workstation</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: SHORTCUTS -->
+    <section id="shortcuts" data-topic="keyboard shortcuts hotkeys f5 f7 f8 f9 f11 esc">
+      <h2 class="section-title">12. Keyboard Shortcuts Reference</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>Where</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>F5</kbd></td><td>Session Window</td><td>Refresh Screen (force full keyframe &amp; reset control focus)</td></tr>
+          <tr><td><kbd>F7</kbd></td><td>Session Window</td><td>Open File Transfer Manager</td></tr>
+          <tr><td><kbd>F8</kbd></td><td>Session Window</td><td>Reset Remote Control &amp; Desktop Focus (input recovery)</td></tr>
+          <tr><td><kbd>F9</kbd></td><td>Session Window</td><td>Send Notification Message to Host</td></tr>
+          <tr><td><kbd>F11</kbd></td><td>Session Window</td><td>Toggle Fullscreen Mode</td></tr>
+          <tr><td><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Session Window</td><td>Launch Snipping Tool &amp; sync snip to host clipboard</td></tr>
+          <tr><td><kbd>Esc</kbd> &times; 3</td><td>Host PC (Local)</td><td>Emergency unlock of Host Screen Privacy Mode</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION: TROUBLESHOOTING -->
+    <section id="troubleshooting" data-topic="troubleshooting faq connection firewall tailscale input stuck">
+      <h2 class="section-title">13. Troubleshooting</h2>
+      <div class="callout callout-warn">
+        <strong>Cannot Connect Over the Internet</strong>
+        Ensure either <strong>Tailscale Mesh VPN</strong> is running on both devices, or <strong>Enable Direct WAN Access (Router UPnP)</strong> is enabled in Host Settings and TCP port <code>5288</code> is permitted through Windows Firewall.
+      </div>
+      <div class="callout callout-warn">
+        <strong>Cannot Control Windows Lock Screen / UAC Prompts</strong>
+        Enable <strong>Enable Remote Windows Sign-in</strong> on the host dashboard (or run <code>SnapShare.exe --install</code> as Administrator) so the background Windows Service can capture secure desktops.
+      </div>
+      <div class="callout callout-warn">
+        <strong>Mouse or Keyboard Stops Responding on Windows 10 Host</strong>
+        Press <kbd>F8</kbd> in the Session Window or click <strong>⚡ Actions ▾ &rarr; Refresh Screen</strong> to trigger desktop focus recovery and release any stuck modifier keys.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SnapShare v1.9.1 &bull; Serverless P2P Remote Desktop</span>
+      <span>Author: Santhosh Babu A.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('manualSearch');
+      const sections = Array.from(document.querySelectorAll('main section'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+
+      searchInput.addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        sections.forEach(sec => {
+          const text = (sec.innerText + ' ' + (sec.dataset.topic || '')).toLowerCase();
+          const match = !q || text.includes(q);
+          sec.classList.toggle('hidden-section', !match);
+        });
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
