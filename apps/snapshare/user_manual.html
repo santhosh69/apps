@@ -3,27 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>SnapShare v1.9.1 — User Manual</title>
   <style>
     :root {
-      --bg-dark: #0e1017;
-      --bg-surface: #161b26;
-      --card-bg: #1e2433;
-      --card-border: #2e364a;
-      --input-bg: #131722;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-blue-soft: rgba(59, 130, 246, 0.14);
-      --accent-green: #10b981;
-      --accent-green-soft: rgba(16, 185, 129, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
-      --accent-red: #ef4444;
-      --accent-red-soft: rgba(239, 68, 68, 0.14);
-      --accent-cyan: #38bdf8;
+      --bg-dark: #f8fafc;
+      --bg-surface: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --input-bg: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-blue: #2563eb;
+      --accent-blue-soft: rgba(37, 99, 235, 0.1);
+      --accent-green: #059669;
+      --accent-green-soft: rgba(5, 150, 105, 0.1);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.1);
+      --accent-red: #dc2626;
+      --accent-red-soft: rgba(220, 38, 38, 0.1);
+      --accent-cyan: #0284c7;
+      --nav-active-text: #1d4ed8;
+      --hero-bg: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      --th-bg: #f1f5f9;
+      --kbd-bg: #f1f5f9;
+      --kbd-text: #0f172a;
+      --kbd-border: #cbd5e1;
+      --kbd-shadow: #cbd5e1;
+      --code-bg: #f1f5f9;
+      --code-text: #0369a1;
+      --pre-bg: #f1f5f9;
+      --pre-text: #0f172a;
+      --text-heading: #0f172a;
+      --text-body: #334155;
+      --badge-blue-text: #1d4ed8;
+      --badge-green-text: #047857;
+      --badge-cyan-text: #0369a1;
       --sidebar-width: 280px;
       --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-dark: #0e1017;
+        --bg-surface: #161b26;
+        --card-bg: #1e2433;
+        --card-border: #2e364a;
+        --input-bg: #131722;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --accent-blue: #3b82f6;
+        --accent-blue-soft: rgba(59, 130, 246, 0.14);
+        --accent-green: #10b981;
+        --accent-green-soft: rgba(16, 185, 129, 0.14);
+        --accent-amber: #f59e0b;
+        --accent-amber-soft: rgba(245, 158, 11, 0.14);
+        --accent-red: #ef4444;
+        --accent-red-soft: rgba(239, 68, 68, 0.14);
+        --accent-cyan: #38bdf8;
+        --nav-active-text: #93c5fd;
+        --hero-bg: linear-gradient(135deg, #1a2338 0%, #141926 100%);
+        --th-bg: #171c29;
+        --kbd-bg: #2b3347;
+        --kbd-text: #f8fafc;
+        --kbd-border: #475569;
+        --kbd-shadow: #1e293b;
+        --code-bg: #171c29;
+        --code-text: #7dd3fc;
+        --pre-bg: #131722;
+        --pre-text: #e2e8f0;
+        --text-heading: #e2e8f0;
+        --text-body: #cbd5e1;
+        --badge-blue-text: #93c5fd;
+        --badge-green-text: #6ee7b7;
+        --badge-cyan-text: #7dd3fc;
+      }
     }
 
     * {
@@ -136,7 +190,7 @@
     .nav-links li a:hover,
     .nav-links li a.active {
       background: var(--accent-blue-soft);
-      color: #93c5fd;
+      color: var(--nav-active-text);
     }
 
     /* Main Content */
@@ -148,7 +202,7 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #1a2338 0%, #141926 100%);
+      background: var(--hero-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 32px;
@@ -175,19 +229,19 @@
 
     .badge-blue {
       background: var(--accent-blue-soft);
-      color: #93c5fd;
+      color: var(--badge-blue-text);
       border-color: rgba(59, 130, 246, 0.35);
     }
 
     .badge-green {
       background: var(--accent-green-soft);
-      color: #6ee7b7;
+      color: var(--badge-green-text);
       border-color: rgba(16, 185, 129, 0.35);
     }
 
     .badge-cyan {
       background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
+      color: var(--badge-cyan-text);
       border-color: rgba(56, 189, 248, 0.35);
     }
 
@@ -221,18 +275,18 @@
     h3 {
       font-size: 17px;
       margin: 22px 0 10px;
-      color: #e2e8f0;
+      color: var(--text-heading);
     }
 
     p {
       margin: 0 0 12px;
-      color: #cbd5e1;
+      color: var(--text-body);
     }
 
     ul, ol {
       margin: 0 0 16px;
       padding-left: 22px;
-      color: #cbd5e1;
+      color: var(--text-body);
     }
 
     li {
@@ -312,7 +366,7 @@
     }
 
     th {
-      background: #171c29;
+      background: var(--th-bg);
       color: var(--text-primary);
       font-weight: 600;
     }
@@ -326,31 +380,31 @@
       padding: 2px 7px;
       font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      color: #f8fafc;
-      background: #2b3347;
-      border: 1px solid #475569;
+      color: var(--kbd-text);
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
       border-radius: 5px;
-      box-shadow: inset 0 -1px 0 #1e293b;
+      box-shadow: inset 0 -1px 0 var(--kbd-shadow);
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 12.5px;
-      background: #171c29;
+      background: var(--code-bg);
       border: 1px solid var(--card-border);
       padding: 2px 6px;
       border-radius: 5px;
-      color: #7dd3fc;
+      color: var(--code-text);
     }
 
     pre {
-      background: #131722;
+      background: var(--pre-bg);
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 14px 16px;
       overflow-x: auto;
       font-size: 13px;
-      color: #e2e8f0;
+      color: var(--pre-text);
     }
 
     .footer {
