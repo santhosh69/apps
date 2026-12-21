@@ -561,11 +561,26 @@
 
     @media (max-width: 960px) {
       .layout {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 16px 48px;
+      }
+      .content {
+        display: contents;
+      }
+      .hero {
+        order: 1;
+        margin-bottom: 0;
       }
       .sidebar {
+        order: 2;
         position: static;
         max-height: none;
+        width: 100%;
+      }
+      .content > :not(.hero) {
+        order: 3;
       }
       .search-box {
         width: 170px;

@@ -549,17 +549,31 @@
 
     /* Responsive */
     @media (max-width: 900px) {
-      .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-      }
       .layout {
         flex-direction: column;
+        padding-bottom: 42px;
       }
       .content {
-        margin-left: 0;
-        padding: 18px 14px 42px;
+        display: contents;
+      }
+      .hero {
+        order: 1;
+        margin: 16px 14px 18px;
+      }
+      .sidebar {
+        order: 2;
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 14px 18px;
+        border-radius: var(--radius);
+        border: 1px solid #1e2430;
+        overflow: hidden;
+      }
+      .content > :not(.hero) {
+        order: 3;
+        margin-left: 14px;
+        margin-right: 14px;
       }
       .grid-2, .grid-3 {
         grid-template-columns: 1fr;

@@ -422,18 +422,30 @@
     }
 
     @media (max-width: 900px) {
-      .sidebar {
-        position: static;
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--card-border);
-      }
       body {
         flex-direction: column;
+        padding-bottom: 48px;
       }
       .main {
-        margin-left: 0;
-        padding: 24px 20px 60px;
+        display: contents;
+      }
+      .hero {
+        order: 1;
+        margin: 16px 16px 16px;
+      }
+      .sidebar {
+        order: 2;
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 16px 24px;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+      }
+      .main > :not(.hero) {
+        order: 3;
+        margin-left: 16px;
+        margin-right: 16px;
       }
     }
 
