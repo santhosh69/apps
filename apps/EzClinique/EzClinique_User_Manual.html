@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EzClinique — Complete User Manual &amp; Workflow Guide</title>
+  <style>
+    :root {
+      --primary: #124630;
+      --primary-light: #1c6647;
+      --primary-soft: #eef7f2;
+      --accent: #184178;
+      --accent-soft: #f0f5fc;
+      --header-dark: #28303e;
+      --text: #1f2937;
+      --muted: #5b6574;
+      --border: #dce3ea;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --warn-bg: #fff8e6;
+      --warn-border: #d9a026;
+      --warn-text: #6e4e06;
+      --danger-bg: #fdf2f2;
+      --danger-border: #c53030;
+      --danger-text: #7b1d1d;
+      --info-bg: #eef5fc;
+      --info-border: #2b6cb0;
+      --info-text: #1a4373;
+      --sidebar-w: 275px;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.62;
+      font-size: 15px;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--header-dark);
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      overflow-y: auto;
+      border-right: 1px solid #1e2430;
+    }
+
+    .brand {
+      padding: 20px 18px 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0d3323 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.3px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 11.5px;
+      color: #b7e1ce;
+    }
+
+    .search-box {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e2530;
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-box input:focus {
+      border-color: #4ade80;
+    }
+
+    .nav {
+      padding: 10px 0 24px;
+      flex: 1;
+    }
+
+    .nav-group {
+      padding: 10px 18px 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .nav a {
+      display: block;
+      padding: 6px 18px;
+      color: #dbe2ea;
+      text-decoration: none;
+      font-size: 13px;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .nav a.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-left-color: #4ade80;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-print {
+      background: var(--primary-light);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-print:hover {
+      background: #237d57;
+    }
+
+    /* Main content */
+    .content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 1120px;
+      padding: 28px 34px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(125deg, var(--primary) 0%, #16553b 52%, var(--accent) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 34px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(18, 70, 48, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ecfdf5;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: #e6f4ee;
+      font-size: 15px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #d1fae5;
+    }
+
+    /* Cards & Sections */
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+
+    section.card.hidden-by-search {
+      display: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .menu-path {
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #cbd9ec;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+      color: var(--header-dark);
+    }
+
+    p { margin: 8px 0; }
+
+    ul, ol {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: 5px; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .mini-card {
+      background: #f9fbfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .mini-card p, .mini-card ul {
+      font-size: 13.5px;
+      margin: 4px 0 0;
+      color: var(--text);
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+
+    .callout strong { display: inline-block; margin-bottom: 2px; }
+
+    .callout.tip {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+      color: #133b2b;
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .callout.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Steps list */
+    .steps {
+      list-style: none;
+      padding-left: 0;
+      counter-reset: step;
+    }
+
+    .steps > li {
+      position: relative;
+      padding: 8px 12px 8px 40px;
+      margin-bottom: 8px;
+      background: #fafcfd;
+      border: 1px solid #e6edf3;
+      border-radius: 8px;
+      counter-increment: step;
+    }
+
+    .steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 11px;
+      top: 9px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3f8;
+      color: var(--header-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fbfd;
+    }
+
+    /* Badges & kbd */
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.8px;
+      color: #0f3d2c;
+    }
+
+    pre {
+      background: #1e2530;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 12.8px;
+      line-height: 1.5;
+      font-family: Consolas, "Courier New", monospace;
+      margin: 10px 0;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .role-all { background: #e6f4ee; color: #124630; }
+    .role-desk { background: #e8f1fc; color: #184178; }
+    .role-admin { background: #fdecec; color: #8c1d1d; }
+
+    /* SVG Diagram container */
+    .diagram-box {
+      background: #fbfdfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Flow status bar */
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f4f7fa;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+      }
+      .layout {
+        flex-direction: column;
+      }
+      .content {
+        margin-left: 0;
+        padding: 18px 14px 42px;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .sidebar, .btn-print { display: none !important; }
+      .content {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+      body { background: #fff; font-size: 12.5px; }
+      section.card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+      .hero {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      section.card.hidden-by-search {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 12h18"/>
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke-opacity="0.45"/>
+          </svg>
+        </div>
+        <div>
+          <h1>EzClinique</h1>
+          <p>User Manual &amp; Workflow Guide</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Filter sections (e.g., billing, UPI, backup)..." oninput="filterSections()" />
+    </div>
+
+    <nav class="nav" id="tocNav">
+      <div class="nav-group">Overview</div>
+      <a href="#intro">1. Introduction &amp; Key Features</a>
+      <a href="#workflow">2. End-to-End Clinic Workflow</a>
+      <a href="#roles">3. Roles &amp; Permissions</a>
+
+      <div class="nav-group">Getting Started</div>
+      <a href="#startup">4. Startup, Login &amp; Working Date</a>
+      <a href="#navigation">5. Main Menu &amp; Shortcuts</a>
+
+      <div class="nav-group">Daily Operations</div>
+      <a href="#registration">6. Patient Registration &amp; Labels</a>
+      <a href="#appointments">7. Appointments &amp; Rescheduling</a>
+      <a href="#billing">8. Billing &amp; Treatment Entry</a>
+      <a href="#payments">9. Pending Balance Payments</a>
+      <a href="#bill-tools">10. Bill Reprint &amp; Deletion</a>
+
+      <div class="nav-group">Reports &amp; Queries</div>
+      <a href="#account-sheet">11. Daily Account Sheet</a>
+      <a href="#reports">12. View Registrations, History &amp; Doctor Cash</a>
+
+      <div class="nav-group">Administration</div>
+      <a href="#doctors">13. Managing Doctors</a>
+      <a href="#procedures">14. Procedures &amp; Treatments Catalog</a>
+      <a href="#users">15. User Manager</a>
+      <a href="#settings">16. Configuration, LAN &amp; Backups</a>
+      <a href="#troubleshooting">17. Troubleshooting</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>Version 1.0 (Apr 2026)</span>
+      <button class="btn-print" onclick="window.print()">Print Manual</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <header class="hero">
+      <span class="hero-badge">Windows Desktop Clinic Management System</span>
+      <h2>EzClinique Complete User Manual</h2>
+      <p>
+        A practical, step-by-step guide covering every screen, workflow, report, shortcut, and administrative setting in EzClinique—from patient registration and appointment scheduling to multi-installment billing, daily reconciliation, and multi-user LAN operation.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Edition:</strong> v1.0 (Last updated: 16 Apr 2026)</span>
+        <span><strong>Database:</strong> MS Access (<code>Register.mdb</code>) / SQL Server ready</span>
+        <span><strong>Modes:</strong> Single-PC &amp; Multi-User LAN</span>
+        <span><strong>Currency:</strong> INR (₹)</span>
+      </div>
+    </header>
+
+    <div id="noResults" class="no-results">
+      No manual sections matched your filter. Clear the search box to see all topics.
+    </div>
+
+    <!-- 1. Introduction -->
+    <section class="card" id="intro">
+      <div class="section-head">
+        <h2><span class="step-num">1</span> Introduction &amp; Key Features</h2>
+        <span class="role-badge role-all">All Users</span>
+      </div>
+      <p>
+        <strong>EzClinique</strong> (<em>&ldquo;Clinic Management &mdash; Made Easy&rdquo;</em>) is a desktop clinic management application designed for smooth front-desk registration, appointment tracking, treatment billing, partial/full payment collection, receipt printing, and doctor-wise revenue reporting.
+      </p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Front-Desk &amp; Patients</h4>
+          <p>Auto-numbered OP registration, instant Name/Mobile/OP search, dual side-by-side label printing, and unbilled appointment scheduling with time conflict awareness.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Billing &amp; Payments</h4>
+          <p>Multi-treatment invoicing, Cash / Credit Card / UPI modes, partial payments with automatic balance tracking, A5 receipt printing, and admin-only bill deletion.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Multi-User LAN Safety</h4>
+          <p>Atomic sequence counters (<code>OpNo</code>, <code>BillNo</code>), database transactions, double-billing protection, optimistic concurrency checks, and live auto-sync polling on the Daily Account Sheet.</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <strong>High-DPI Display Support:</strong> EzClinique automatically enables Windows GDI scaling at startup for sharp rendering on high-resolution monitors and laptops.
+      </div>
+    </section>
+
+    <!-- 2. End-to-End Workflow -->
+    <section class="card" id="workflow">
+      <div class="section-head">
+        <h2><span class="step-num">2</span> End-to-End Clinic Workflow</h2>
+        <span class="role-badge role-all">Core Process</span>
+      </div>
+      <p>
+        The diagram below shows the complete lifecycle of a patient visit inside EzClinique, along with how appointments transition between <strong>Pending</strong>, <strong>Billed (Open Balance)</strong>, and <strong>Account Closed (Paid in Full)</strong> states.
+      </p>
+
+      <div class="diagram-box" aria-label="EzClinique End-to-End Workflow Diagram">
+        <svg viewBox="0 0 980 430" width="960" height="420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#334155" />
+            </marker>
+            <marker id="arrowGreen" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#124630" />
+            </marker>
+            <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#b91c1c" />
+            </marker>
+          </defs>
+
+          <!-- Swimlane Backgrounds -->
+          <rect x="10" y="10" width="960" height="78" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+          <text x="24" y="32" font-size="11" font-weight="700" fill="#475569">ONE-TIME / ADMIN SETUP</text>
+
+          <rect x="10" y="100" width="960" height="225" rx="8" fill="#f4faf7" stroke="#b9dccb" />
+          <text x="24" y="122" font-size="11" font-weight="700" fill="#124630">DAILY PATIENT VISIT WORKFLOW</text>
+
+          <rect x="10" y="337" width="960" height="82" rx="8" fill="#f2f6fc" stroke="#c4d6ef" />
+          <text x="24" y="359" font-size="11" font-weight="700" fill="#184178">REPORTING, MONITORING &amp; AUDIT</text>
+
+          <!-- Admin Row Boxes -->
+          <rect x="35" y="42" width="185" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+          <text x="127" y="63" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">1. Doctors Setup</text>
+
+          <rect x="255" y="42" width="215" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+          <text x="362" y="63" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">2. Procedures &amp; Rates</text>
+
+          <rect x="505" y="42" width="205" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+          <text x="607" y="63" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">3. Users &amp; Permissions</text>
+
+          <rect x="745" y="42" width="200" height="34" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3" />
+          <text x="845" y="63" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">4. Settings.ini &amp; Backup</text>
+
+          <!-- Daily Row Boxes -->
+          <!-- Step 1: Login -->
+          <rect x="30" y="150" width="118" height="62" rx="8" fill="#28303e" />
+          <text x="89" y="177" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">Login &amp;</text>
+          <text x="89" y="195" font-size="11.5" text-anchor="middle" fill="#cbd5e1">Set Working Date</text>
+
+          <!-- Step 2: Registration -->
+          <rect x="180" y="150" width="142" height="62" rx="8" fill="#124630" />
+          <text x="251" y="175" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">Registration</text>
+          <text x="251" y="192" font-size="10.5" text-anchor="middle" fill="#d1fae5">New OP (Auto) / Search</text>
+          <text x="251" y="205" font-size="10" text-anchor="middle" fill="#a7f3d0">Print Patient Labels</text>
+
+          <!-- Step 3: Appointment -->
+          <rect x="354" y="150" width="145" height="62" rx="8" fill="#1c6647" />
+          <text x="426" y="175" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">Book Appointment</text>
+          <text x="426" y="192" font-size="10.5" text-anchor="middle" fill="#dcfce7">Doctor + Date + Time</text>
+          <text x="426" y="205" font-size="9.5" text-anchor="middle" fill="#bbf7d0">Billed = False</text>
+
+          <!-- Step 4: Billing -->
+          <rect x="531" y="150" width="145" height="62" rx="8" fill="#184178" />
+          <text x="603" y="175" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ffffff">Billing</text>
+          <text x="603" y="192" font-size="10.5" text-anchor="middle" fill="#dbeafe">Add Treatments &amp; Rates</text>
+          <text x="603" y="205" font-size="9.5" text-anchor="middle" fill="#bfdbfe">Auto BillNo | Cash/Card/UPI</text>
+
+          <!-- Decision Diamond -->
+          <polygon points="755,142 820,181 755,220 690,181" fill="#fff8e6" stroke="#c58c18" stroke-width="1.8" />
+          <text x="755" y="178" font-size="11" font-weight="700" text-anchor="middle" fill="#6e4e06">Balance</text>
+          <text x="755" y="192" font-size="11" font-weight="700" text-anchor="middle" fill="#6e4e06">= 0?</text>
+
+          <!-- Closed / Print Bill -->
+          <rect x="848" y="150" width="106" height="62" rx="8" fill="#0f5132" stroke="#0b3b24" />
+          <text x="901" y="175" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">Paid in Full</text>
+          <text x="901" y="191" font-size="10" text-anchor="middle" fill="#d1fae5">AccountClosed</text>
+          <text x="901" y="204" font-size="10" text-anchor="middle" fill="#a7f3d0">Print A5 Bill</text>
+
+          <!-- Partial Payment Path -->
+          <rect x="678" y="252" width="154" height="54" rx="8" fill="#b45309" />
+          <text x="755" y="275" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">Payments Screen</text>
+          <text x="755" y="292" font-size="10" text-anchor="middle" fill="#fef3c7">Collect Pending Installment</text>
+
+          <!-- Reprint / Delete Box -->
+          <rect x="848" y="252" width="106" height="54" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4" />
+          <text x="901" y="274" font-size="11" font-weight="700" text-anchor="middle" fill="#991b1b">Reprint / Delete</text>
+          <text x="901" y="290" font-size="9.5" text-anchor="middle" fill="#7f1d1d">(Admin Deletes)</text>
+
+          <!-- Edit Appointment helper -->
+          <rect x="354" y="252" width="145" height="54" rx="8" fill="#ffffff" stroke="#1c6647" stroke-width="1.3" stroke-dasharray="4 3" />
+          <text x="426" y="275" font-size="11.5" font-weight="600" text-anchor="middle" fill="#124630">Appointments (F4)</text>
+          <text x="426" y="291" font-size="10" text-anchor="middle" fill="#475569">Double-click to Edit / Del</text>
+
+          <!-- Daily Arrows -->
+          <line x1="148" y1="181" x2="178" y2="181" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="322" y1="181" x2="352" y2="181" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="499" y1="181" x2="529" y2="181" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+          <line x1="676" y1="181" x2="689" y2="181" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <!-- Yes arrow -->
+          <line x1="820" y1="181" x2="846" y2="181" stroke="#124630" stroke-width="1.9" marker-end="url(#arrowGreen)" />
+          <text x="832" y="173" font-size="10" font-weight="700" fill="#124630" text-anchor="middle">YES</text>
+
+          <!-- No arrow -->
+          <line x1="755" y1="220" x2="755" y2="250" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)" />
+          <text x="770" y="238" font-size="10" font-weight="700" fill="#92400e">NO</text>
+
+          <!-- Payments back to Paid in Full -->
+          <path d="M832,279 L840,279 L840,198 L846,198" fill="none" stroke="#124630" stroke-width="1.6" marker-end="url(#arrowGreen)" />
+
+          <!-- Paid in Full to Reprint/Delete -->
+          <line x1="901" y1="212" x2="901" y2="250" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)" />
+
+          <!-- Delete resets back to unbilled appointment -->
+          <path d="M901,306 L901,316 L426,316 L426,307" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arrowRed)" />
+          <text x="645" y="313" font-size="9.5" fill="#991b1b" text-anchor="middle">If bill deleted by Admin → Appointment resets to Unbilled</text>
+
+          <!-- Link Book Appt to Appointments F4 -->
+          <line x1="426" y1="212" x2="426" y2="250" stroke="#1c6647" stroke-width="1.3" marker-end="url(#arrowGreen)" />
+
+          <!-- Reporting Row Boxes -->
+          <rect x="35" y="368" width="215" height="36" rx="6" fill="#184178" />
+          <text x="142" y="390" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">Daily Account Sheet (F2)</text>
+
+          <rect x="275" y="368" width="205" height="36" rx="6" fill="#ffffff" stroke="#184178" stroke-width="1.3" />
+          <text x="377" y="390" font-size="12" font-weight="600" text-anchor="middle" fill="#184178">Registrations Report (F3)</text>
+
+          <rect x="505" y="368" width="205" height="36" rx="6" fill="#ffffff" stroke="#184178" stroke-width="1.3" />
+          <text x="607" y="390" font-size="12" font-weight="600" text-anchor="middle" fill="#184178">Patient Billing History</text>
+
+          <rect x="735" y="368" width="215" height="36" rx="6" fill="#ffffff" stroke="#184178" stroke-width="1.3" />
+          <text x="842" y="390" font-size="12" font-weight="600" text-anchor="middle" fill="#184178">Doctor-wise Cash Summary</text>
+
+          <!-- Vertical sync arrow Billing -> Account Sheet -->
+          <path d="M603,212 L603,234 L142,234 L142,366" fill="none" stroke="#184178" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+
+      <div class="status-legend">
+        <span class="legend-item"><span class="dot" style="background:#1c6647;"></span> <strong>Pending:</strong> <code>Billed = False</code></span>
+        <span class="legend-item"><span class="dot" style="background:#b45309;"></span> <strong>Open Balance:</strong> <code>Billed = True, AccountClosed = False</code></span>
+        <span class="legend-item"><span class="dot" style="background:#0f5132;"></span> <strong>Paid in Full:</strong> <code>Billed = True, AccountClosed = True</code></span>
+      </div>
+    </section>
+
+    <!-- 3. Roles & Permissions -->
+    <section class="card" id="roles">
+      <div class="section-head">
+        <h2><span class="step-num">3</span> Roles &amp; Permissions</h2>
+        <span class="role-badge role-admin">Access Control</span>
+      </div>
+      <p>
+        EzClinique enforces role-based menu access configured in <strong>Tools → User Manager</strong>.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role / Account</th>
+              <th>Access Level</th>
+              <th>Special Privileges &amp; Restrictions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Administrator / Admin</strong></td>
+              <td>Full Access</td>
+              <td>All menus enabled automatically. Only users named <code>Administrator</code> or <code>Admin</code> (case-insensitive) can delete bills in <strong>Bill Delete / Reprint</strong>. Account cannot be deleted or have permissions removed.</td>
+            </tr>
+            <tr>
+              <td><strong>Standard User</strong><br /><span style="color:var(--muted);font-size:12px;">(Reception, Billing, Staff)</span></td>
+              <td>Custom Menu Checkboxes</td>
+              <td>Only menus checked for that user in User Manager are enabled after login. Unchecked menus appear disabled (greyed out). Cannot delete finalized bills.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Startup, Login & Working Date -->
+    <section class="card" id="startup">
+      <div class="section-head">
+        <h2><span class="step-num">4</span> Startup, Login &amp; Working Date</h2>
+        <span class="menu-path">App Launch → Login → Set Date</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Splash Screen &amp; Optional Auto-Backup:</strong> On launch, EzClinique displays the splash screen. If <code>AutoBackupOnStartup=1</code> in <code>Settings.ini</code> and no other workstation currently holds the database open (<code>.ldb</code> lock file absent), it saves a backup copy named <code>dd-mmm-yyyy EzC.mdb</code> to your configured backup folder.
+        </li>
+        <li>
+          <strong>Sign In:</strong> In the <em>EzClinique Login</em> dialog, select your <strong>User Name</strong> from the dropdown, type your <strong>Password</strong>, and click <strong>OK</strong> (or press <kbd>Enter</kbd>). Every login attempt (success or failure, timestamp, and computer name) is logged in the <code>LoginAttempts</code> table. Failed plaintext passwords are never stored.
+        </li>
+        <li>
+          <strong>Set Working Date:</strong> Immediately after login, the <em>Set Date</em> dialog opens. Confirm or pick the clinic's working date and click <strong>Ok</strong>.
+          <ul>
+            <li>The bottom status bar shows the PC's <strong>System Date</strong> for reference.</li>
+            <li>If the PC clock is behind the latest date recorded in the database (e.g., dead CMOS battery), EzClinique automatically defaults to the latest database date to prevent back-dated entries.</li>
+            <li>The active working date stays displayed in the main title bar: <code>EzClinique: &lt;Clinic Name&gt; [Working Date: dd-mmm-yyyy]</code>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Automatic Home Screen:</strong> After setting the date, the <strong>Daily Account Sheet</strong> automatically opens maximized so staff can immediately view today's activity and launch Billing or Payments.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Main Menu & Shortcuts -->
+    <section class="card" id="navigation">
+      <div class="section-head">
+        <h2><span class="step-num">5</span> Main Menu Map &amp; Keyboard Shortcuts</h2>
+        <span class="role-badge role-all">Quick Reference</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Top Menu Structure</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Menu</th><th>Item</th><th>Shortcut</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Registration/Appointments</strong></td><td>Patient Reg &amp; Booking</td><td>—</td></tr>
+                <tr><td><strong>Billing</strong></td><td>Create New Bill</td><td>—</td></tr>
+                <tr><td><strong>Payments</strong></td><td>Collect Pending Balance</td><td>—</td></tr>
+                <tr><td><strong>Doctor</strong></td><td>Add Doctor Details<br />Modify / Delete Doctor</td><td>—</td></tr>
+                <tr><td><strong>Tools</strong></td><td>Bill Delete / Reprint<br />Add/Edit Procedures and Treatments<br />Change Working Date...<br />User Manager<br />About...</td><td>—</td></tr>
+                <tr><td><strong>Query</strong></td><td>Daily Account Sheet<br />Registrations<br />Appointments<br />Billing History<br />Cash Collected - Doctor wise</td><td><kbd>F2</kbd><br /><kbd>F3</kbd><br /><kbd>F4</kbd><br />—<br />—</td></tr>
+                <tr><td><strong>Log Out</strong></td><td>Switch User / Return to Login</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>In-Form Keyboard Shortcuts</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Key</th><th>Where</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>F3</kbd></td><td>Registration</td><td>Run patient search using Name, Mobile, or OP No</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>OP No / Search box</td><td>Search &amp; load patient (Registration, Billing, Payments, Bill Delete/Reprint, Billing History)</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Billing → Rate box</td><td>Add the treatment row to the bill</td></tr>
+                <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Time picker (HH / MM)</td><td>Step hours (<code>01</code>–<code>12</code>) or minutes (<code>00</code>–<code>59</code>)</td></tr>
+                <tr><td><kbd>Delete</kbd></td><td>Data grids</td><td>Delete selected row (Appointments, Registrations, Procedures, Billing treatment list)</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Most dialogs</td><td>Close current window or dismiss patient search popup</td></tr>
+                <tr><td>Mouse Wheel</td><td>All grids &amp; lists</td><td>Smooth vertical scrolling supported across forms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Patient Registration & Labels -->
+    <section class="card" id="registration">
+      <div class="section-head">
+        <h2><span class="step-num">6</span> Patient Registration &amp; Label Printing</h2>
+        <span class="menu-path">Registration/Appointments</span>
+      </div>
+      <h3>Register a New Patient</h3>
+      <ol class="steps">
+        <li>Open <strong>Registration/Appointments</strong>. By default, <strong>OP No</strong> displays <code>(Auto)</code> and <strong>Date</strong> defaults to your Working Date.</li>
+        <li>Enter required fields: <strong>Name</strong>, <strong>Age</strong> (must be greater than <code>0</code>), <strong>Sex</strong>, and <strong>Address</strong>. Optionally enter <strong>Mobile</strong> and <strong>Phone</strong>.</li>
+        <li>Click <strong>Save</strong>. EzClinique atomically generates the next unique sequential <strong>OP No</strong>, enables <strong>Print</strong>, and unlocks the <strong>Appointment Booking</strong> frame below.</li>
+        <li>To register another patient afterward, click <strong>New</strong> to clear all fields and reset OP No to <code>(Auto)</code>.</li>
+      </ol>
+
+      <h3>Search &amp; Edit an Existing Patient</h3>
+      <ul>
+        <li>Type a <strong>Name</strong>, <strong>Mobile number</strong>, or <strong>OP No</strong> into the corresponding field and press <kbd>F3</kbd> (or click the magnifying glass icon).</li>
+        <li>Alternatively, type directly into the <strong>OP No</strong> box and press <kbd>Enter</kbd>. Numeric entries of 7+ digits automatically search <em>Mobile</em>; shorter numbers check <em>OP No</em> first, then fall back to <em>Mobile</em>; text searches <em>Name</em>.</li>
+        <li>If multiple patients match, a green search panel slides up at the bottom. Click a row to load the patient (double-click to load and hide the panel, or click <strong>X</strong>).</li>
+        <li>Update any field and click <strong>Save</strong>. If another workstation modified the same patient record in the meantime, EzClinique warns you about a concurrency conflict so you can reload first.</li>
+      </ul>
+
+      <h3>Print Patient Labels</h3>
+      <p>
+        After saving or loading a patient, click <strong>Print</strong> to send <strong>two side-by-side labels</strong> (containing OP No, Registration Date, Name, Age/Sex, and Address) to your default printer. Label positioning is controlled in millimeters via <code>Settings.ini → [LabelPrinting]</code>.
+      </p>
+
+      <h3>Book an Appointment for the Loaded Patient</h3>
+      <ol class="steps">
+        <li>In the lower <strong>Appointment</strong> panel, select a <strong>Doctor</strong> from the dropdown.</li>
+        <li>Choose the appointment <strong>Date</strong>.</li>
+        <li>Set the <strong>Time</strong> by typing HH/MM, pressing <kbd>↑</kbd>/<kbd>↓</kbd>, and clicking <code>AM</code>/<code>PM</code> to toggle. <em>Tip:</em> Click the <strong>Time</strong> label to toggle a QuickList of times already booked for that doctor on the selected date.</li>
+        <li>Click <strong>Confirm Appointment</strong>. The appointment appears in the patient's unbilled appointments table above with the updated count.</li>
+        <li>To remove an unbilled appointment, select its row and click <strong>Delete Appointment</strong>.</li>
+      </ol>
+    </section>
+
+    <!-- 7. Appointments & Rescheduling -->
+    <section class="card" id="appointments">
+      <div class="section-head">
+        <h2><span class="step-num">7</span> Appointments List &amp; Rescheduling</h2>
+        <span class="menu-path">Query → Appointments (F4)</span>
+      </div>
+      <p>
+        Use this full-screen view to monitor clinic schedules, reschedule pending visits, or print a landscape appointment sheet.
+      </p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>All Pending Appointments</h4>
+          <p>Displays every unbilled appointment across all dates, sorted by OP No.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Pending Appointments for [Date]</h4>
+          <p>Enables the date picker to show only unbilled appointments scheduled on a specific day.</p>
+        </div>
+        <div class="mini-card">
+          <h4>All Billed Appointments</h4>
+          <p>Shows historical appointments that have already been invoiced.</p>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Reschedule / Change Doctor:</strong> <strong>Double-click</strong> any row to open the <em>Edit Appointment</em> dialog. Update the Doctor, Date, or Time and click <strong>Save</strong>. The grid updates immediately.</li>
+        <li><strong>Delete Pending Appointment:</strong> Select an unbilled row and press <kbd>Delete</kbd>, then confirm. The Daily Account Sheet refreshes automatically if open.</li>
+        <li><strong>Print Schedule:</strong> Click <strong>Print</strong> to output a landscape appointment report showing SlNo, Date/Time, OP No, Patient Name, Doctor, Contact No, and Remarks.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Billing -->
+    <section class="card" id="billing">
+      <div class="section-head">
+        <h2><span class="step-num">8</span> Billing &amp; Treatment Entry</h2>
+        <span class="menu-path">Billing (or Account Sheet → Billing)</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Load Patient:</strong> Type the patient's <strong>OP No</strong>, <strong>Name</strong>, or <strong>Mobile</strong> and press <kbd>Enter</kbd>. If multiple matches exist, select the patient from the dropdown list (<kbd>Enter</kbd> or double-click).
+          <br /><span style="color:var(--muted);font-size:13px;">If the patient has no unbilled appointments, EzClinique asks <em>&ldquo;Add Appointment?&rdquo;</em> and opens Registration pre-loaded for that patient.</span>
+        </li>
+        <li>
+          <strong>Select Doctor / Appointment:</strong> In the doctor grid (right side of Patient Details), click the unbilled appointment row you are billing. (If there is only one unbilled appointment, it is selected automatically when saving.)
+        </li>
+        <li>
+          <strong>Add Treatments &amp; Rates:</strong> Pick a treatment from the <strong>Treatment</strong> dropdown (supports incremental A–Z typing) or type a custom procedure name. When you tab out of the field, its standard rate loads automatically from the master catalog. Adjust the rate if needed and click <strong>Add</strong> (or press <kbd>Enter</kbd> in the Rate box).
+          <ul>
+            <li>Repeat for all treatments done during this visit. The large total updates automatically.</li>
+            <li>To remove a mistakenly added line before saving, select it in the grid and press <kbd>Delete</kbd>.</li>
+            <li>Any brand-new custom treatment name saved on a bill is automatically added to the master <code>Tests</code> catalog for future billing.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Enter Payment &amp; Mode:</strong>
+          <ul>
+            <li>Type the amount received in <strong>Paid</strong>. <strong>Balance</strong> updates live.</li>
+            <li>Supports <strong>full payment</strong> (Balance = 0), <strong>partial payment</strong> (Balance &gt; 0), or <strong>0 / blank</strong> (unpaid bill; mode saved as <code>N/A</code>).</li>
+            <li>If the patient pays more than 0, you must choose a payment mode: <strong>Cash</strong>, <strong>Credit Card</strong>, or <strong>UPI</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Save Bill:</strong> Click <strong>Ok</strong>. Inside a single database transaction, EzClinique marks the appointment as billed (with a double-billing guard across workstations), allocates the next sequential <strong>Bill No</strong>, saves the Bill, Treatments, and Payment record, and refreshes the Daily Account Sheet.
+        </li>
+        <li>
+          <strong>Print Receipt:</strong> If the bill is <strong>fully paid (Balance = 0)</strong>, the appointment is marked <em>Account Closed</em> and the <strong>Print Bill</strong> button enables to print an A5 portrait receipt with the total in words.
+        </li>
+      </ol>
+      <div class="callout tip">
+        <strong>Partial Payments:</strong> When a balance remains (Balance &gt; 0), <strong>Print Bill</strong> stays disabled until the remaining balance is settled via the <strong>Payments</strong> screen.
+      </div>
+    </section>
+
+    <!-- 9. Payments -->
+    <section class="card" id="payments">
+      <div class="section-head">
+        <h2><span class="step-num">9</span> Collecting Pending Balance Payments</h2>
+        <span class="menu-path">Payments (or Account Sheet → Payments)</span>
+      </div>
+      <p>
+        Use the <strong>Payments</strong> screen to collect follow-up installments or settle unpaid balances on previously billed appointments.
+      </p>
+      <ol class="steps">
+        <li>Type the patient's <strong>OP No</strong>, <strong>Name</strong>, or <strong>Mobile</strong> and press <kbd>Enter</kbd>.</li>
+        <li>The grid lists all appointments for that patient with <strong>pending balances</strong> (<code>Billed = True, AccountClosed = False</code>).</li>
+        <li>Click an appointment row to load its <strong>Bill No</strong> and <strong>Payment pending</strong> amount.</li>
+        <li>Confirm the payment <strong>Date</strong> (defaults to Working Date), enter the amount received in <strong>Paid</strong>, and select <strong>Cash</strong>, <strong>Credit Card</strong>, or <strong>UPI</strong>.</li>
+        <li>Click <strong>Ok</strong>. EzClinique re-checks the live balance inside a transaction so another workstation cannot accidentally overpay or double-close the same bill.</li>
+        <li>When the balance reaches <code>0</code>, the appointment is marked <strong>Account Closed</strong> and <strong>Print Bill</strong> becomes enabled to print the A5 receipt.</li>
+      </ol>
+      <div class="callout info">
+        <strong>Overpayment Protection:</strong> If you type an amount higher than the live remaining balance, EzClinique automatically caps the applied payment at the exact remaining balance and sets the new balance to <code>0</code>.
+      </div>
+    </section>
+
+    <!-- 10. Bill Reprint & Deletion -->
+    <section class="card" id="bill-tools">
+      <div class="section-head">
+        <h2><span class="step-num">10</span> Bill Reprint &amp; Deletion</h2>
+        <span class="menu-path">Tools → Bill Delete / Reprint</span>
+      </div>
+      <h3>Reprint a Closed Bill</h3>
+      <ol class="steps">
+        <li>Enter the patient's <strong>OP No</strong> and press <kbd>Enter</kbd>.</li>
+        <li>Select the bill from the <strong>Bills</strong> list on the right (only fully paid / closed bills are listed).</li>
+        <li>Review the itemized treatments, doctor name, and latest payment date, then click <strong>Print Bill</strong>.</li>
+      </ol>
+
+      <h3>Delete a Bill <span class="role-badge role-admin" style="margin-left:6px;">Admin Only</span></h3>
+      <ol class="steps">
+        <li>Log in as <code>Administrator</code> or <code>Admin</code>.</li>
+        <li>Load the patient's bill as above.</li>
+        <li>Tick the <strong>Confirm Delete</strong> checkbox.</li>
+        <li>Click <strong>Delete</strong> and confirm the prompt.</li>
+      </ol>
+      <div class="callout danger">
+        <strong>What Bill Deletion Does:</strong> Inside a single transaction, EzClinique permanently removes the bill's records from <code>Treatments</code>, <code>Bill</code>, and <code>Payments</code>, and resets the appointment back to <strong>Unbilled &amp; Open</strong> (<code>Billed = False, AccountClosed = False</code>). You can then re-bill the appointment correctly in <strong>Billing</strong>.
+      </div>
+    </section>
+
+    <!-- 11. Daily Account Sheet -->
+    <section class="card" id="account-sheet">
+      <div class="section-head">
+        <h2><span class="step-num">11</span> Daily Account Sheet</h2>
+        <span class="menu-path">Query → Daily Account Sheet (F2)</span>
+      </div>
+      <p>
+        The <strong>Daily Account Sheet</strong> is EzClinique's primary home screen and live financial dashboard.
+      </p>
+      <ul>
+        <li><strong>Today vs. Custom Date Range:</strong> Checked <strong>Today</strong> shows all payment transactions recorded on the active <em>Working Date</em>. Uncheck it or adjust <strong>From / To</strong> to inspect a multi-day range (a <em>Date</em> column automatically appears).</li>
+        <li><strong>Grouped Appointment View:</strong> Multiple installment payments for the same appointment are visually grouped with merged OP No, Patient Name, Doctor, and Treatments columns—while each payment's amount and mode remain on its own line.</li>
+        <li><strong>Live Multi-User Auto-Sync:</strong> Polls the database every 2 seconds (configurable via <code>SyncPollIntervalMs</code>) and refreshes automatically whenever another PC adds or modifies a record.</li>
+        <li><strong>Payments Collected Box:</strong> Displays totals for <strong>Cash</strong>, <strong>Credit Card</strong>, <strong>UPI</strong>, and combined <strong>Total</strong>.</li>
+        <li><strong>Quick Actions:</strong> Click <strong>Billing</strong> or <strong>Payments</strong> directly from the left panel, <strong>double-click any row</strong> to jump to that patient's full <strong>Billing History</strong>, or click <strong>Print</strong> for a portrait A4 sheet with repeating headers, page footers, and summary totals.</li>
+      </ul>
+    </section>
+
+    <!-- 12. Reports & Queries -->
+    <section class="card" id="reports">
+      <div class="section-head">
+        <h2><span class="step-num">12</span> View Registrations, Billing History &amp; Doctor Cash</h2>
+        <span class="menu-path">Query Menu</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Registrations (<kbd>F3</kbd>)</h4>
+          <p>View <strong>All Registrations</strong> or filter by <strong>From / To</strong> date range. Double-click a patient to edit in Registration. Press <kbd>Delete</kbd> to delete a patient (warns that associated appointments and cash records will be removed). Click <strong>Print</strong> for a landscape listing.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Billing History</h4>
+          <p>Enter <strong>OP No</strong> + <kbd>Enter</kbd> to see a complete payment history across every bill: BillNo, Bill Amt, Pmt.Date, Amt Paid, Balance, and Pmt.Mode. Merged cells keep multi-installment bills easy to read. Total pending balance is highlighted in the top-right box.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Cash Collected - Doctor wise</h4>
+          <p>Filter by a single doctor or <code>(All)</code> and choose a <strong>From / To</strong> date range (defaults to the past 1 month). Shows both <strong>AmtCollected</strong> (actual cash received) and deduplicated <strong>BillAmt</strong> (total billed value). Click <strong>Print</strong> for a portrait summary.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Managing Doctors -->
+    <section class="card" id="doctors">
+      <div class="section-head">
+        <h2><span class="step-num">13</span> Managing Doctors</h2>
+        <span class="menu-path">Doctor → Add / Modify / Delete Doctor</span>
+      </div>
+      <ul>
+        <li><strong>Add Doctor:</strong> Open <strong>Doctor → Add Doctor Details</strong>. Choose or type a specialty in <strong>Field</strong> (defaults to <code>UnSpecified</code> if blank), then enter <strong>Name</strong>, <strong>Address</strong>, <strong>Mobile</strong>, and <strong>Phone</strong>. Click <strong>Add</strong>. Duplicate doctor names are prevented (tip: append degree or reg. number if two doctors share a name).</li>
+        <li><strong>Search Tree:</strong> Use the search box beneath the tree view. Typing digits searches by <strong>Mobile</strong>; typing text searches by <strong>Doctor Name</strong>.</li>
+        <li><strong>Modify or Delete:</strong> Open <strong>Doctor → Modify / Delete Doctor</strong>, click a doctor in the tree on the left, edit fields, and click <strong>Update</strong>—or click <strong>Delete</strong> and confirm.</li>
+      </ul>
+    </section>
+
+    <!-- 14. Procedures & Treatments -->
+    <section class="card" id="procedures">
+      <div class="section-head">
+        <h2><span class="step-num">14</span> Procedures &amp; Treatments Catalog</h2>
+        <span class="menu-path">Tools → Add/Edit Procedures and Treatments</span>
+      </div>
+      <ul>
+        <li><strong>Add New Procedure:</strong> Type the <strong>Procedure/Treatment</strong> name (automatically formatted in Proper Case) and a positive <strong>Amount</strong> (must be &gt; 0), then click <strong>Save</strong>. Duplicate names are blocked.</li>
+        <li><strong>Edit Existing Procedure:</strong> <strong>Double-click</strong> any row in the grid. The bottom frame switches to <em>Editing &lt;Name&gt;</em>. Modify the name or amount and click <strong>Save</strong>. (Clicking a different row cancels edit mode.)</li>
+        <li><strong>Delete Procedure:</strong> Select a row and press <kbd>Delete</kbd>, then confirm.</li>
+      </ul>
+    </section>
+
+    <!-- 15. User Manager -->
+    <section class="card" id="users">
+      <div class="section-head">
+        <h2><span class="step-num">15</span> User Manager</h2>
+        <span class="menu-path">Tools → User Manager</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>Add New User</h4>
+          <p>Under <strong>New User</strong>, type a unique <strong>UserName</strong>, enter and retype a non-blank <strong>Password</strong>, and click <strong>Add</strong>.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Assign Menu Permissions</h4>
+          <p>Select a user from the list, check/uncheck items in <strong>Menu Permissions</strong> (or use <strong>Select All</strong> / <strong>Clear All</strong>), and click <strong>Apply</strong>. Changes apply the next time that user logs in.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Change Password / Delete</h4>
+          <p>Select a user, enter <strong>Old Password</strong>, type and retype <strong>New Password</strong>, and click <strong>Change</strong>. Use <strong>Delete User</strong> to remove non-admin accounts (you cannot delete the last remaining user).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. Settings, LAN & Backups -->
+    <section class="card" id="settings">
+      <div class="section-head">
+        <h2><span class="step-num">16</span> Configuration (<code>Settings.ini</code>), Multi-User LAN &amp; Backups</h2>
+        <span class="role-badge role-admin">IT / Admin</span>
+      </div>
+      <p>
+        EzClinique reads its runtime settings from <code>Settings.ini</code> located in the same folder as <code>EzClinique.exe</code>.
+      </p>
+      <pre>[Database]
+; ProviderType: Access or SqlServer
+ProviderType=Access
+Path=.\Register.mdb
+; For multi-user LAN with Access, use a UNC path:
+; Path=\\SERVER\EzCliniqueData\Register.mdb
+ConnectionString=
+LockRetries=5
+LockRetryDelayMs=250
+SyncPollIntervalMs=2000
+
+[LabelPrinting]
+Top=10
+Left1=10
+Left2=100
+
+[Backup]
+Location=.\Backup\
+AutoBackupOnStartup=0</pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Section / Key</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>[Database] Path</code></td><td>Path to <code>Register.mdb</code>. Use <code>.\Register.mdb</code> for single-PC use or a shared UNC path (e.g., <code>\\SERVER\EzCliniqueData\Register.mdb</code>) for multi-user LAN.</td></tr>
+            <tr><td><code>LockRetries</code> / <code>LockRetryDelayMs</code></td><td>Automatic retry count and pause (ms) when two LAN workstations briefly contend for a Jet/Access page lock.</td></tr>
+            <tr><td><code>SyncPollIntervalMs</code></td><td>How often (ms) the Daily Account Sheet checks for updates from other workstations (minimum <code>500</code>; default <code>2000</code>).</td></tr>
+            <tr><td><code>[LabelPrinting] Top, Left1, Left2</code></td><td>Top and horizontal offsets (in millimeters) for the two side-by-side patient registration labels.</td></tr>
+            <tr><td><code>[Backup] Location / AutoBackupOnStartup</code></td><td>Set <code>AutoBackupOnStartup=1</code> on the <em>primary</em> PC to save a daily copy (<code>dd-mmm-yyyy EzC.mdb</code>) at startup whenever no other user holds the database open.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout tip">
+        <strong>Automatic Schema Upgrades &amp; Audit Trail:</strong> On startup, EzClinique checks <code>SchemaVersion</code> and safely creates the <code>Sequences</code> table, unique indexes, and audit columns (<code>CreatedBy</code>, <code>ModifiedBy</code>, <code>ModifiedAt</code>, <code>Workstation</code>, <code>RowVersion</code>) if upgrading an older database.
+      </div>
+    </section>
+
+    <!-- 17. Troubleshooting -->
+    <section class="card" id="troubleshooting">
+      <div class="section-head">
+        <h2><span class="step-num">17</span> Troubleshooting</h2>
+        <span class="role-badge role-all">Help</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Situation / Message</th><th>Likely Cause &amp; What to Do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>&ldquo;Print Bill&rdquo; button is greyed out</em></td>
+              <td>The bill still has a pending balance (Balance &gt; 0). Open <strong>Payments</strong>, collect the remaining balance, and the button will enable automatically.</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;This patient record was modified by another user.&rdquo;</em></td>
+              <td>Another LAN workstation saved changes to the same patient while you had it open. Search/reload the patient and re-apply your edit.</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;This appointment has already been billed on another workstation!&rdquo;</em></td>
+              <td>EzClinique's double-billing guard blocked a duplicate bill. Reload the patient to confirm the existing bill.</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;Only Administrators can Delete Bills!&rdquo;</em></td>
+              <td>Bill deletion requires signing in as <code>Administrator</code> or <code>Admin</code>.</td>
+            </tr>
+            <tr>
+              <td><em>&ldquo;No Unbilled Appointments for this patient!&rdquo;</em></td>
+              <td>Create an appointment in <strong>Registration/Appointments</strong> before billing (click <em>Yes</em> when prompted).</td>
+            </tr>
+            <tr>
+              <td><em>Auto-backup didn't run on startup</em></td>
+              <td>Confirm <code>AutoBackupOnStartup=1</code> in <code>Settings.ini</code> and ensure no other workstation currently has <code>Register.mdb</code> open (no <code>.ldb</code> file next to it).</td>
+            </tr>
+            <tr>
+              <td><em>Menu option appears disabled (greyed out)</em></td>
+              <td>Your user account does not have permission for that menu. Ask an Administrator to enable it in <strong>Tools → User Manager</strong> and log in again.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;">
+      EzClinique User Manual &mdash; Generated from application source (v1.0, last updated 16 Apr 2026). Use the <strong>Print Manual</strong> button in the sidebar to save a PDF or print a desk copy.
+    </footer>
+  </main>
+</div>
+
+<script>
+  function filterSections() {
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    var sections = document.querySelectorAll('section.card');
+    var shown = 0;
+
+    sections.forEach(function (sec) {
+      if (!q || sec.innerText.toLowerCase().indexOf(q) !== -1) {
+        sec.classList.remove('hidden-by-search');
+        shown++;
+      } else {
+        sec.classList.add('hidden-by-search');
+      }
+    });
+
+    document.getElementById('noResults').style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  // Highlight active TOC link on scroll
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#tocNav a'));
+    var sections = links.map(function (a) {
+      return document.querySelector(a.getAttribute('href'));
+    }).filter(Boolean);
+
+    function updateActive() {
+      var scrollPos = window.scrollY + 120;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (!sections[i].classList.contains('hidden-by-search') && sections[i].offsetTop <= scrollPos) {
+          current = sections[i];
+        }
+      }
+      links.forEach(function (a) {
+        a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+      });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  })();
+</script>
+</body>
+</html>
