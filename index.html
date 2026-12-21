@@ -5,484 +5,278 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>Santhosh Babu A — Apps &amp; Utilities</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
-  <link rel="stylesheet" href="assets/hero.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="assets/hero.css?v=7" />
 </head>
 <body id="top" class="landing-page">
   <div class="container">
     <header>
       <a href="index.html" class="brand">Santhosh Babu A</a>
+      <nav class="site-nav" aria-label="Platforms">
+        <a href="#android-apps">Android</a>
+        <a href="#windows-apps">Windows</a>
+      </nav>
     </header>
   </div>
 
   <section class="hero" id="hero">
-    <div class="hero__bg" aria-hidden="true">
-      <span class="hero__glow hero__glow--a"></span>
-      <span class="hero__glow hero__glow--b"></span>
-      <span class="hero__glow hero__glow--c"></span>
-
-      <div class="hero__grid"></div>
-      <canvas class="hero__canvas"></canvas>
-      <div class="hero__spot"></div>
-      <div class="hero__fade"></div>
-    </div>
-
-    <div class="hero__content">
-      <p class="hero__eyebrow">
-        <span class="hero__dot"></span>
-        Flutter &middot; .NET &middot; WinForms &middot; WPF &middot; SQL &middot; Web
-      </p>
-
-      <h1 class="hero__title">
-        Clean, focused utilities for
-        <span class="grad">Android &amp; Windows.</span>
-      </h1>
-
-      <h2 class="hero__subtitle">Hello, I'm Santhosh Babu.</h2>
-
-      <p class="hero__lede">
-        I'm an independent developer and technology enthusiast with a passion for building practical software that makes everyday tasks simpler.
-        I enjoy exploring ideas, experimenting with technologies, and turning concepts into useful applications. From mobile apps to desktop utilities, my projects reflect my curiosity, creativity, and belief that technology should be accessible, intuitive, and genuinely helpful.
-        I believe in learning by building, solving problems through innovation, and continuously improving what I create.
-        Explore my work, discover my apps, and see what I'm building next!
-      </p>
-
-      <div class="hero__actions" aria-label="Jump to platform section">
-        <a href="#android-apps" class="btn btn--primary">&darr; Android Apps</a>
-        <a href="#windows-apps" class="btn btn--ghost">&darr; Windows Apps</a>
-      </div>
-    </div>
-
-    <div class="stack-marquee" aria-label="Technologies used">
-      <div class="stack-marquee__track">
-        <div class="stack-marquee__group">
-          <div class="chip__body" style="--brand:#45d1fd">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M14.314 2L4.5 11.814l3.043 3.043L20.4 2h-6.086zm0 10.172l-4.543 4.543 4.543 5.285H20.4l-5.329-5.329 5.329-4.5h-6.086z"/>
-              </svg>
-            </span>
-            <span class="chip__text">Flutter</span>
-          </div>
-          <div class="chip__body" style="--brand:#00c8b4">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M5.5 5.5L12 2l8 4.5v7.5L14.5 22H7l-3.5-3.5V8l2-2.5zm1.5 2v8.2L10.3 19h3.4l4.3-6.2V7.6L12 4.3 7 7.5z"/>
-                <path d="M9.5 8.5L16 12l-3.5 5.5-3-3.5V8.5z" opacity="0.7"/>
-              </svg>
-            </span>
-            <span class="chip__text">Dart</span>
-          </div>
-          <div class="chip__body" style="--brand:#b48cf2">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2"></polygon>
-                <path d="M11 9.5a3 3 0 1 0 0 5"></path>
-                <path d="M14.5 9.5v5M17 9.5v5M13.5 11h4.5M13.5 13h4.5"></path>
-              </svg>
-            </span>
-            <span class="chip__text">C# / .NET</span>
-          </div>
-          <div class="chip__body" style="--brand:#60a5fa">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 8.5h18"></path>
-                <rect x="6" y="11.5" width="7" height="2.5" rx="0.6"></rect>
-                <rect x="6" y="15.5" width="12" height="2" rx="0.6"></rect>
-                <circle cx="16.5" cy="12.75" r="1"></circle>
-              </svg>
-            </span>
-            <span class="chip__text">WinForms</span>
-          </div>
-          <div class="chip__body" style="--brand:#818cf8">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
-                <polyline points="3 12 12 16.5 21 12"></polyline>
-                <polyline points="3 16.5 12 21 21 16.5"></polyline>
-              </svg>
-            </span>
-            <span class="chip__text">WPF</span>
-          </div>
-          <div class="chip__body" style="--brand:#7fb3ff">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.5 3L9.2 10.6 4.7 7.2 2.5 8.3v7.4l2.2 1.1 4.5-3.4L17.5 21l4-1.9V4.9L17.5 3zm0 12.6L12.6 12l4.9-3.6v7.2z"/>
-              </svg>
-            </span>
-            <span class="chip__text">VB.NET</span>
-          </div>
-          <div class="chip__body" style="--brand:#f2b01e">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 9h18"></path>
-                <rect x="6" y="12" width="5" height="4" rx="0.8"></rect>
-                <path d="M14 13h4M14 16h3"></path>
-              </svg>
-            </span>
-            <span class="chip__text">Visual Basic 6</span>
-          </div>
-          <div class="chip__body" style="--brand:#ff8a8a">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
-                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
-              </svg>
-            </span>
-            <span class="chip__text">SQL Server</span>
-          </div>
-          <div class="chip__body" style="--brand:#38bdf8">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 4c-5.5 0-11 4.5-13 11l-3 5 5-3c6.5-2 11-7.5 11-13z"></path>
-                <path d="M9 15l6-6"></path>
-              </svg>
-            </span>
-            <span class="chip__text">SQLite</span>
-          </div>
-          <div class="chip__body" style="--brand:#f43f5e">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 10h18M9 10v10M15 10v10M3 15h18"></path>
-              </svg>
-            </span>
-            <span class="chip__text">MS Access</span>
-          </div>
-          <div class="chip__body" style="--brand:#f97316">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="8 7 3 12 8 17"></polyline>
-                <polyline points="16 7 21 12 16 17"></polyline>
-                <line x1="13.5" y1="5" x2="10.5" y2="19"></line>
-              </svg>
-            </span>
-            <span class="chip__text">HTML / CSS / JS</span>
-          </div>
-        </div>
-
-        <div class="stack-marquee__group" aria-hidden="true">
-          <div class="chip__body" style="--brand:#45d1fd">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M14.314 2L4.5 11.814l3.043 3.043L20.4 2h-6.086zm0 10.172l-4.543 4.543 4.543 5.285H20.4l-5.329-5.329 5.329-4.5h-6.086z"/>
-              </svg>
-            </span>
-            <span class="chip__text">Flutter</span>
-          </div>
-          <div class="chip__body" style="--brand:#00c8b4">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M5.5 5.5L12 2l8 4.5v7.5L14.5 22H7l-3.5-3.5V8l2-2.5zm1.5 2v8.2L10.3 19h3.4l4.3-6.2V7.6L12 4.3 7 7.5z"/>
-                <path d="M9.5 8.5L16 12l-3.5 5.5-3-3.5V8.5z" opacity="0.7"/>
-              </svg>
-            </span>
-            <span class="chip__text">Dart</span>
-          </div>
-          <div class="chip__body" style="--brand:#b48cf2">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2"></polygon>
-                <path d="M11 9.5a3 3 0 1 0 0 5"></path>
-                <path d="M14.5 9.5v5M17 9.5v5M13.5 11h4.5M13.5 13h4.5"></path>
-              </svg>
-            </span>
-            <span class="chip__text">C# / .NET</span>
-          </div>
-          <div class="chip__body" style="--brand:#60a5fa">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 8.5h18"></path>
-                <rect x="6" y="11.5" width="7" height="2.5" rx="0.6"></rect>
-                <rect x="6" y="15.5" width="12" height="2" rx="0.6"></rect>
-                <circle cx="16.5" cy="12.75" r="1"></circle>
-              </svg>
-            </span>
-            <span class="chip__text">WinForms</span>
-          </div>
-          <div class="chip__body" style="--brand:#818cf8">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
-                <polyline points="3 12 12 16.5 21 12"></polyline>
-                <polyline points="3 16.5 12 21 21 16.5"></polyline>
-              </svg>
-            </span>
-            <span class="chip__text">WPF</span>
-          </div>
-          <div class="chip__body" style="--brand:#7fb3ff">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M17.5 3L9.2 10.6 4.7 7.2 2.5 8.3v7.4l2.2 1.1 4.5-3.4L17.5 21l4-1.9V4.9L17.5 3zm0 12.6L12.6 12l4.9-3.6v7.2z"/>
-              </svg>
-            </span>
-            <span class="chip__text">VB.NET</span>
-          </div>
-          <div class="chip__body" style="--brand:#f2b01e">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 9h18"></path>
-                <rect x="6" y="12" width="5" height="4" rx="0.8"></rect>
-                <path d="M14 13h4M14 16h3"></path>
-              </svg>
-            </span>
-            <span class="chip__text">Visual Basic 6</span>
-          </div>
-          <div class="chip__body" style="--brand:#ff8a8a">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-                <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
-                <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
-              </svg>
-            </span>
-            <span class="chip__text">SQL Server</span>
-          </div>
-          <div class="chip__body" style="--brand:#38bdf8">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 4c-5.5 0-11 4.5-13 11l-3 5 5-3c6.5-2 11-7.5 11-13z"></path>
-                <path d="M9 15l6-6"></path>
-              </svg>
-            </span>
-            <span class="chip__text">SQLite</span>
-          </div>
-          <div class="chip__body" style="--brand:#f43f5e">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <path d="M3 10h18M9 10v10M15 10v10M3 15h18"></path>
-              </svg>
-            </span>
-            <span class="chip__text">MS Access</span>
-          </div>
-          <div class="chip__body" style="--brand:#f97316">
-            <span class="chip__tile">
-              <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="8 7 3 12 8 17"></polyline>
-                <polyline points="16 7 21 12 16 17"></polyline>
-                <line x1="13.5" y1="5" x2="10.5" y2="19"></line>
-              </svg>
-            </span>
-            <span class="chip__text">HTML / CSS / JS</span>
-          </div>
+    <div class="hero__inner">
+      <div>
+        <p class="hero__eyebrow">Android &middot; Windows &middot; Offline-first software</p>
+        <h1 class="hero__title">Practical utilities for Android and Windows</h1>
+        <p class="hero__lede">
+          I build focused Android and Windows apps for everyday tasks—document viewing, route logging, remote desktop, database work, and touch typing—with no ads, no accounts, and local-first storage. I also build custom software for businesses, shops, and clinics.
+        </p>
+        <div class="hero__actions">
+          <a href="#android-apps" class="btn btn-primary">Android apps</a>
+          <a href="#windows-apps" class="btn btn-secondary">Windows apps</a>
         </div>
       </div>
+
+      <aside class="hero__inquiry" aria-label="Custom software inquiries">
+        <div class="hero__inquiry-head">
+          <h2 class="hero__inquiry-title">Custom software</h2>
+          <span class="hero__inquiry-tag">Inquiries</span>
+        </div>
+        <p class="hero__inquiry-text">
+          Tailored tools for small businesses, shops, and clinics.
+        </p>
+        <ul class="hero__inquiry-list">
+          <li>
+            <span class="hero__inquiry-key">Desktop</span>
+            <span class="hero__inquiry-val">Windows apps (.NET, WPF, WinForms)</span>
+          </li>
+          <li>
+            <span class="hero__inquiry-key">Mobile</span>
+            <span class="hero__inquiry-val">Android utilities (Flutter, Dart)</span>
+          </li>
+          <li>
+            <span class="hero__inquiry-key">Data</span>
+            <span class="hero__inquiry-val">SQL Server, SQLite, MS Access</span>
+          </li>
+        </ul>
+        <a href="mailto:santhosh.erehwon@gmail.com" class="hero__inquiry-link">santhosh.erehwon@gmail.com &rarr;</a>
+      </aside>
+    </div>
+
+    <div class="hero__stack" aria-label="Technologies used">
+      <span class="hero__stack-label">Built with</span>
+      <ul class="hero__stack-list">
+        <li>Flutter</li>
+        <li>Dart</li>
+        <li>C# / .NET</li>
+        <li>WinForms</li>
+        <li>WPF</li>
+        <li>VB.NET</li>
+        <li>Visual Basic 6</li>
+        <li>SQL Server</li>
+        <li>SQLite</li>
+        <li>MS Access</li>
+        <li>HTML / CSS / JS</li>
+      </ul>
     </div>
   </section>
 
   <div class="container">
-    <main>
+    <main id="apps">
+      <section class="platform-section" id="android-apps">
+        <div class="platform-header">
+          <h2 class="platform-heading">Android apps</h2>
+          <span class="platform-count">5 apps</span>
+        </div>
 
-      <section id="apps">
-        <div class="platform-section" id="android-apps">
-          <h2 class="platform-heading">Android Apps</h2>
         <div class="app-grid">
-
-          <!-- App Card 1: Android -->
-
-        <a href="apps/snapview.html" class="app-card">
+          <a href="apps/snapview.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/snapview.jpg"
                 alt="SnapView"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">SV</div>
-              <div>
+              <div class="app-icon hidden">SV</div>
+              <div class="card-meta">
                 <div class="app-title">SnapView</div>
                 <span class="badge badge-android">Android</span>
               </div>
             </div>
             <p class="app-desc">
-              Fast, ad-free, multi-format document viewer with zero trackers and a clean reading interface.            </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+              Fast, ad-free, multi-format document viewer with zero trackers and a focused reading interface.
+            </p>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
 
-          <!-- App Card 2: Android -->
-
-        <a href="apps/speed-reader.html" class="app-card">
+          <a href="apps/speed-reader.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/speed-reader.jpg"
                 alt="Speed Reader"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">SR</div>
-              <div>
+              <div class="app-icon hidden">SR</div>
+              <div class="card-meta">
                 <div class="app-title">Speed Reader</div>
                 <span class="badge badge-android">Android</span>
               </div>
             </div>
             <p class="app-desc">
-              E-book reader and speed-reading trainer with offline dictionaries, vocabulary builder, and Project Gutenberg support.            </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+              E-book reader and speed-reading trainer with offline dictionaries, vocabulary builder, and Project Gutenberg support.
+            </p>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
-          
-        <!-- App Card: WayLog -->
-        <a href="apps/waylog.html" class="app-card">
+
+          <a href="apps/waylog.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/waylog.jpg"
                 alt="WayLog"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">WL</div>
-              <div>
+              <div class="app-icon hidden">WL</div>
+              <div class="card-meta">
                 <div class="app-title">WayLog</div>
                 <span class="badge badge-android">Android</span>
               </div>
             </div>
             <p class="app-desc">
-              Route and journey logging utility for Android with clean, focused tracking.            </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+              Route and journey logging utility for Android with offline GPS tracking and CSV export.
+            </p>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
 
-          <!-- App Card: CamGPS -->
-
-                  <a href="apps/camgps.html" class="app-card">
+          <a href="apps/camgps.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/camgps.jpg"
                 alt="CamGPS"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">CG</div>
-              <div>
+              <div class="app-icon hidden">CG</div>
+              <div class="card-meta">
                 <div class="app-title">CamGPS</div>
                 <span class="badge badge-android">Android</span>
               </div>
             </div>
             <p class="app-desc">
-              Capture photos with GPS location context on Android in a clean, straightforward camera utility.
+              Capture photos with GPS coordinates, altitude, timestamps, and custom notes stamped locally.
             </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
 
-          <!-- App Card: MineSweeper -->
-
- <a href="apps/minesweeper.html" class="app-card">
+          <a href="apps/minesweeper.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/minesweeper.jpg"
                 alt="MineSweeper"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">MS</div>
-              <div>
+              <div class="app-icon hidden">MS</div>
+              <div class="card-meta">
                 <div class="app-title">MineSweeper</div>
                 <span class="badge badge-android">Android</span>
               </div>
             </div>
             <p class="app-desc">
-              Classic logic puzzle game on Android built for quick rounds and responsive controls.
+              Classic logic puzzle game on Android built for quick rounds, guess-free boards, and responsive controls.
             </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
-
-                              <a href="#top" class="back-to-top">&uarr; Back to top</a>
         </div>
 
-        <!-- App Card 3: Windows -->
-        <div class="platform-section" id="windows-apps">
-          <h2 class="platform-heading">Windows Apps</h2>
-          <div class="app-grid">
-        <a href="apps/snapshare.html" class="app-card">
+        <div class="section-footer">
+          <a href="#top" class="back-to-top">&uarr; Back to top</a>
+        </div>
+      </section>
+
+      <section class="platform-section" id="windows-apps">
+        <div class="platform-header">
+          <h2 class="platform-heading">Windows apps</h2>
+          <span class="platform-count">5 apps</span>
+        </div>
+
+        <div class="app-grid">
+          <a href="apps/snapshare.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/snapshare.jpg"
                 alt="SnapShare"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">SS</div>
-              <div>
+              <div class="app-icon hidden">SS</div>
+              <div class="card-meta">
                 <div class="app-title">SnapShare</div>
                 <span class="badge badge-windows">Windows</span>
               </div>
             </div>
             <p class="app-desc">
-              Serverless peer-to-peer Windows remote desktop and screen-sharing utility with AES-256-GCM end-to-end encryption and zero relay servers.
+              Serverless peer-to-peer Windows remote desktop and screen-sharing utility with AES-256-GCM encryption and zero relay servers.
             </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
-
 
           <a href="apps/dbstudio.html" class="app-card">
             <div class="card-top">
               <img
                 src="./assets/icons/dbstudio.jpg"
                 alt="DB Studio"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">DS</div>
-              <div>
+              <div class="app-icon hidden">DS</div>
+              <div class="card-meta">
                 <div class="app-title">DBStudio</div>
                 <span class="badge badge-windows">Windows</span>
               </div>
             </div>
             <p class="app-desc">
-              Fast Windows database studio for managing Microsoft Access and SQLite files, running SQL queries, and designing table relations.
+              Windows database studio for managing Microsoft Access and SQLite files, running SQL queries, and designing table relations.
             </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
 
-        <a href="apps/typetutor.html" class="app-card">
+          <a href="apps/typetutor.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/typetutor.png"
+                src="./assets/icons/Typetutor.png"
                 alt="TypeTutor"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">TT</div>
-              <div>
+              <div class="app-icon hidden">TT</div>
+              <div class="card-meta">
                 <div class="app-title">TypeTutor</div>
                 <span class="badge badge-windows">Windows</span>
               </div>
             </div>
             <p class="app-desc">
-              Practice keyboard layouts, track WPM speed, and sharpen touch-typing accuracy.            </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+              Practice keyboard layouts, track WPM speed, and sharpen touch-typing accuracy offline.
+            </p>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
-          
-        <a href="apps/typetutor-hub.html" class="app-card">
+
+          <a href="apps/typetutor-hub.html" class="app-card">
             <div class="card-top">
               <img
-                src="./assets/icons/typetutor.png"
+                src="./assets/icons/Typetutor.png"
                 alt="TypeTutor Hub"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">TT</div>
-              <div>
+              <div class="app-icon hidden">TH</div>
+              <div class="card-meta">
                 <div class="app-title">TypeTutor Hub</div>
                 <span class="badge badge-windows">Windows</span>
               </div>
             </div>
             <p class="app-desc">
-              Teacher companion app for monitoring live student typing progress and managing roaming classroom profiles.            </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+              Teacher companion app for monitoring live student typing progress and managing roaming classroom profiles.
+            </p>
+            <div class="card-link-hint">Details and download &rarr;</div>
           </a>
 
           <a href="apps/EzClinique/EzClinique_User_Manual.html" class="app-card">
@@ -490,65 +284,104 @@
               <img
                 src="./assets/icons/EzClinique.webp"
                 alt="EzClinique"
-                class="app-icon"
-                style="object-fit: cover;"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="app-icon-img"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
               />
-              <div class="app-icon" style="display: none;">DS</div>
-              <div>
+              <div class="app-icon hidden">EC</div>
+              <div class="card-meta">
                 <div class="app-title">EzClinique</div>
                 <span class="badge badge-windows">Windows</span>
               </div>
             </div>
             <p class="app-desc">
-              An easy to use clinic management software for small clinics and hospitals.
+              Clinic management software for small clinics and hospitals.
             </p>
-            <div class="card-link-hint">View details &amp; download &rarr;</div>
+            <div class="card-link-hint">User manual &rarr;</div>
           </a>
-
-          <a href="#top" class="back-to-top">&uarr; Back to top</a>
-          </div>
         </div>
+
+        <div class="section-footer">
+          <a href="#top" class="back-to-top">&uarr; Back to top</a>
         </div>
       </section>
     </main>
 
     <footer>
       <span>&copy; 2026 <a href="mailto:santhosh.erehwon@gmail.com">Santhosh Babu A</a></span>
-      <!-- <span>Built with  HTML &amp; CSS</span> -->
     </footer>
   </div>
+
   <script>
     (function () {
-      var key = 'indexScrollY';
-      var saveScroll = function () {
+      var key = 'indexScrollState';
+
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+
+      var saveState = function (href) {
         try {
-          sessionStorage.setItem(key, String(window.scrollY));
+          sessionStorage.setItem(key, JSON.stringify({
+            y: window.scrollY,
+            h: document.documentElement.scrollHeight,
+            href: href || ''
+          }));
         } catch (e) {}
       };
 
-      document.querySelectorAll('.app-card').forEach(function (card) {
-        card.addEventListener('click', saveScroll);
+      document.querySelectorAll('.app-card').forEach(function (link) {
+        link.addEventListener('click', function () {
+          saveState(link.getAttribute('href'));
+        });
       });
-      window.addEventListener('pagehide', saveScroll);
 
-      window.addEventListener('DOMContentLoaded', function () {
+      var restoreState = function (isPersisted) {
         if (window.location.hash && window.location.hash !== '#top') return;
+
+        var raw = null;
         try {
-          var saved = sessionStorage.getItem(key);
-          if (saved !== null) {
-            sessionStorage.removeItem(key);
-            var y = parseInt(saved, 10);
-            if (!isNaN(y) && y > 0) {
-              requestAnimationFrame(function () {
-                window.scrollTo({ top: y, behavior: 'instant' });
-              });
+          raw = sessionStorage.getItem(key);
+          sessionStorage.removeItem(key);
+        } catch (e) {}
+
+        if (isPersisted || !raw) return;
+
+        var state;
+        try {
+          state = JSON.parse(raw);
+        } catch (e) {
+          return;
+        }
+
+        if (!state || typeof state.y !== 'number') return;
+
+        var applyScroll = function () {
+          var currentH = document.documentElement.scrollHeight;
+          var heightChanged = typeof state.h === 'number' && Math.abs(currentH - state.h) > 40;
+
+          if (heightChanged && state.href) {
+            var target = document.querySelector('.app-card[href="' + state.href + '"]');
+            if (target) {
+              target.scrollIntoView({ block: 'center', behavior: 'instant' });
+              return;
             }
           }
-        } catch (e) {}
+
+          window.scrollTo({ top: state.y, behavior: 'instant' });
+        };
+
+        if (document.readyState === 'complete') {
+          applyScroll();
+        } else {
+          requestAnimationFrame(applyScroll);
+          window.addEventListener('load', applyScroll, { once: true });
+        }
+      };
+
+      window.addEventListener('pageshow', function (event) {
+        restoreState(event.persisted);
       });
     })();
   </script>
-  <script src="assets/hero.js?v=6"></script>
 </body>
 </html>

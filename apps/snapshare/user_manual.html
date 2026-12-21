@@ -24,7 +24,7 @@
       --accent-red-soft: rgba(220, 38, 38, 0.1);
       --accent-cyan: #0284c7;
       --nav-active-text: #1d4ed8;
-      --hero-bg: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      --hero-bg: #ffffff;
       --th-bg: #f1f5f9;
       --kbd-bg: #f1f5f9;
       --kbd-text: #0f172a;
@@ -62,7 +62,7 @@
         --accent-red-soft: rgba(239, 68, 68, 0.14);
         --accent-cyan: #38bdf8;
         --nav-active-text: #93c5fd;
-        --hero-bg: linear-gradient(135deg, #1a2338 0%, #141926 100%);
+        --hero-bg: #161b26;
         --th-bg: #171c29;
         --kbd-bg: #2b3347;
         --kbd-text: #f8fafc;
@@ -124,13 +124,13 @@
     .brand-icon {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 8px;
+      background: var(--accent-blue);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
+      font-weight: 600;
+      font-size: 16px;
       color: #fff;
       flex-shrink: 0;
     }
@@ -163,12 +163,10 @@
     }
 
     .nav-group-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin: 18px 0 8px 8px;
+      margin: 20px 0 8px 8px;
     }
 
     .nav-links {
